@@ -1,0 +1,199 @@
+{
+  "v": 2,
+  "type": "stack",
+  "title": "刷机环境检测",
+  "accent": "green",
+  "style": {
+    "card": "surface",
+    "padding": "M",
+    "gap": "M"
+  },
+  "children": [
+    {
+      "type": "row",
+      "style": {
+        "gap": "M",
+        "align": "end",
+        "columns": [
+          3,
+          2
+        ]
+      },
+      "children": [
+        {
+          "type": "stack",
+          "style": {
+            "gap": "XS"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "判定",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "weight": "medium"
+              }
+            },
+            {
+              "type": "text",
+              "text": "原厂",
+              "style": {
+                "size": "display",
+                "weight": "bold",
+                "color": "green"
+              }
+            },
+            {
+              "type": "text",
+              "text": "HONOR NLA-AL00",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "maxLines": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "value": 0,
+          "max": 100,
+          "shape": "ring",
+          "tone": "good",
+          "caption": "风险分 0/100"
+        }
+      ]
+    },
+    {
+      "type": "keyValue",
+      "items": [
+        {
+          "label": "引导链",
+          "value": "vbmeta green · locked 1"
+        },
+        {
+          "label": "校验",
+          "value": "enforcing · SELinux Enforcing"
+        },
+        {
+          "label": "系统",
+          "value": "15 (SDK 35) · 补丁 2026-08-01"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "分层结论",
+      "style": {
+        "size": "subtitle",
+        "weight": "semibold"
+      }
+    },
+    {
+      "type": "compare",
+      "items": [
+        {
+          "title": "L1 引导链",
+          "badge": "0/24",
+          "rows": [
+            [
+              "命中",
+              "0"
+            ],
+            [
+              "未判定",
+              "2"
+            ],
+            [
+              "权重",
+              "40"
+            ]
+          ]
+        },
+        {
+          "title": "L2 提权分区",
+          "badge": "0/16",
+          "rows": [
+            [
+              "命中",
+              "0"
+            ],
+            [
+              "未判定",
+              "2"
+            ],
+            [
+              "权重",
+              "30"
+            ]
+          ]
+        },
+        {
+          "title": "L3 刷机工具",
+          "badge": "0/20",
+          "rows": [
+            [
+              "命中",
+              "0"
+            ],
+            [
+              "未判定",
+              "2"
+            ],
+            [
+              "权重",
+              "20"
+            ]
+          ]
+        },
+        {
+          "title": "L4 环境一致",
+          "badge": "0/20",
+          "rows": [
+            [
+              "命中",
+              "0"
+            ],
+            [
+              "未判定",
+              "2"
+            ],
+            [
+              "权重",
+              "10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "good",
+      "text": "四层全清：这台设备处于原厂状态（72 项通过，8 项未判定）"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "刚刚 · 80 项 · 6120ms · 双采样一致",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "actions",
+      "items": [
+        {
+          "label": "重测",
+          "action": "rescan"
+        }
+      ]
+    }
+  ]
+}

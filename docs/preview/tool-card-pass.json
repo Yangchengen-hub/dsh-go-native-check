@@ -1,0 +1,123 @@
+{
+  "v": 2,
+  "type": "stack",
+  "title": "原厂 · 0/80 · HONOR NLA-AL00",
+  "accent": "green",
+  "style": {
+    "card": "surface",
+    "padding": "M",
+    "gap": "S"
+  },
+  "children": [
+    {
+      "type": "row",
+      "style": {
+        "gap": "M",
+        "align": "end",
+        "columns": [
+          3,
+          2
+        ]
+      },
+      "children": [
+        {
+          "type": "stack",
+          "style": {
+            "gap": "XS"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "判定",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "weight": "medium"
+              }
+            },
+            {
+              "type": "text",
+              "text": "原厂",
+              "style": {
+                "size": "title",
+                "weight": "bold",
+                "color": "green"
+              }
+            },
+            {
+              "type": "text",
+              "text": "HONOR NLA-AL00",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "maxLines": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "value": 0,
+          "max": 100,
+          "shape": "ring",
+          "tone": "good",
+          "caption": "风险分 0/100"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "分层",
+      "style": {
+        "size": "caption",
+        "weight": "semibold",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1 引导链与系统镜像",
+          "trailing": "0/24 · 未定 2",
+          "tone": "good",
+          "icon": "check"
+        },
+        {
+          "title": "L2 提权与分区完整性",
+          "trailing": "0/16 · 未定 2",
+          "tone": "good",
+          "icon": "check"
+        },
+        {
+          "title": "L3 刷机工具与模块",
+          "trailing": "0/20 · 未定 2",
+          "tone": "good",
+          "icon": "check"
+        },
+        {
+          "title": "L4 环境一致性",
+          "trailing": "0/20 · 未定 2",
+          "tone": "good",
+          "icon": "check"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "good",
+      "text": "四层全清：原厂状态（72 项通过，8 项未判定）"
+    },
+    {
+      "type": "text",
+      "text": "共 80 项 · 命中 0 · 未判定 8 · 双采样",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    }
+  ]
+}

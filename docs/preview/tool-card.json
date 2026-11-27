@@ -1,0 +1,164 @@
+{
+  "v": 2,
+  "type": "stack",
+  "title": "已刷机 · 5/91 · HONOR NLA-AL00",
+  "accent": "red",
+  "style": {
+    "card": "surface",
+    "padding": "M",
+    "gap": "S"
+  },
+  "children": [
+    {
+      "type": "row",
+      "style": {
+        "gap": "M",
+        "align": "end",
+        "columns": [
+          3,
+          2
+        ]
+      },
+      "children": [
+        {
+          "type": "stack",
+          "style": {
+            "gap": "XS"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "判定",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "weight": "medium"
+              }
+            },
+            {
+              "type": "text",
+              "text": "已刷机",
+              "style": {
+                "size": "title",
+                "weight": "bold",
+                "color": "red"
+              }
+            },
+            {
+              "type": "text",
+              "text": "HONOR NLA-AL00",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "maxLines": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "value": 100,
+          "max": 100,
+          "shape": "ring",
+          "tone": "bad",
+          "caption": "风险分 100/100"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "分层",
+      "style": {
+        "size": "caption",
+        "weight": "semibold",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1 引导链与系统镜像",
+          "trailing": "1/26 · 未定 4",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L2 提权与分区完整性",
+          "trailing": "1/16 · 未定 4",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3 刷机工具与模块",
+          "trailing": "2/26 · 未定 3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L4 环境一致性",
+          "trailing": "1/23 · 未定 2",
+          "tone": "bad",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "命中 5 项",
+      "style": {
+        "size": "caption",
+        "weight": "semibold",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1-02 KernelSU 内核模块",
+          "subtitle": "/proc/modules 含 kernelsu",
+          "trailing": "L1",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L2-11 /data/local/tmp 的内核模块",
+          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp…",
+          "trailing": "L2",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3-05 root 管理器已安装",
+          "subtitle": "com.sukisu.nova",
+          "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "另有 2 项，打开面板看全表",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "共 91 项 · 命中 5 · 未判定 13",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    }
+  ]
+}

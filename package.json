@@ -1,0 +1,97 @@
+{
+  "name": "dsh-go-native-check",
+  "version": "0.1.0",
+  "private": false,
+  "description": "刷机环境检测：以最严苛口径判断这台 Android 设备是否已解锁 / 已刷机 / 已改机。80 项分层检查（引导链与系统镜像 24、提权与分区完整性 16、刷机工具与模块 20、环境一致性 20），逐条给证据与处置；支持双采样比对。只读采集，不改系统、不写 /data、不联网。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./scan": "./lib/scan.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "native-check": "bin/native-check.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "author": "YG",
+  "keywords": [
+    "dsh-go",
+    "android",
+    "flash-detection",
+    "rom",
+    "bootloader",
+    "integrity",
+    "dsh-skill"
+  ],
+  "files": [
+    "install.sh",
+    "lib",
+    "bin",
+    "skills",
+    "tools",
+    "prompts",
+    "cordis.patch.yml",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0",
+    "node": ">=18"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "刷机环境",
+      "en": "Flash check"
+    },
+    "icon": "bug",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "flash-check",
+          "label": {
+            "zh": "刷机检测",
+            "en": "Flash"
+          },
+          "icon": "bug"
+        }
+      ],
+      "panels": [
+        {
+          "id": "flash",
+          "title": {
+            "zh": "刷机环境",
+            "en": "Flash"
+          },
+          "icon": "bug",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/scan.test.mjs",
+    "gen:skill": "node tools/gen-skill.mjs",
+    "check:skill": "node tools/gen-skill.mjs --check",
+    "preview": "node tools/preview.mjs --sample && python3 tools/render-preview.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YG/dsh-go-native-check.git"
+  },
+  "homepage": "https://github.com/YG/dsh-go-native-check#readme",
+  "bugs": {
+    "url": "https://github.com/YG/dsh-go-native-check/issues"
+  }
+}

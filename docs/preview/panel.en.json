@@ -1,0 +1,359 @@
+{
+  "v": 2,
+  "type": "stack",
+  "title": "Flash check",
+  "accent": "red",
+  "style": {
+    "card": "surface",
+    "padding": "M",
+    "gap": "M"
+  },
+  "children": [
+    {
+      "type": "row",
+      "style": {
+        "gap": "M",
+        "align": "end",
+        "columns": [
+          3,
+          2
+        ]
+      },
+      "children": [
+        {
+          "type": "stack",
+          "style": {
+            "gap": "XS"
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "VERDICT",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "weight": "medium"
+              }
+            },
+            {
+              "type": "text",
+              "text": "FLASHED",
+              "style": {
+                "size": "display",
+                "weight": "bold",
+                "color": "red"
+              }
+            },
+            {
+              "type": "text",
+              "text": "HONOR NLA-AL00",
+              "style": {
+                "size": "caption",
+                "color": "gray",
+                "maxLines": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "value": 100,
+          "max": 100,
+          "shape": "ring",
+          "tone": "bad",
+          "caption": "score 100/100"
+        }
+      ]
+    },
+    {
+      "type": "keyValue",
+      "items": [
+        {
+          "label": "Boot",
+          "value": "vbmeta green · locked 1"
+        },
+        {
+          "label": "Verity",
+          "value": "enforcing · SELinux Enforcing"
+        },
+        {
+          "label": "Android",
+          "value": "15 (SDK 35) · patch 2026-08-01"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "Layers",
+      "style": {
+        "size": "subtitle",
+        "weight": "semibold"
+      }
+    },
+    {
+      "type": "compare",
+      "items": [
+        {
+          "title": "L1 引导链",
+          "badge": "1/26",
+          "rows": [
+            [
+              "fail",
+              "1"
+            ],
+            [
+              "skip",
+              "4"
+            ],
+            [
+              "weight",
+              "40"
+            ]
+          ]
+        },
+        {
+          "title": "L2 提权分区",
+          "badge": "1/16",
+          "rows": [
+            [
+              "fail",
+              "1"
+            ],
+            [
+              "skip",
+              "4"
+            ],
+            [
+              "weight",
+              "30"
+            ]
+          ]
+        },
+        {
+          "title": "L3 刷机工具",
+          "badge": "2/26",
+          "rows": [
+            [
+              "fail",
+              "2"
+            ],
+            [
+              "skip",
+              "3"
+            ],
+            [
+              "weight",
+              "20"
+            ]
+          ]
+        },
+        {
+          "title": "L4 环境一致",
+          "badge": "1/23",
+          "rows": [
+            [
+              "fail",
+              "1"
+            ],
+            [
+              "skip",
+              "2"
+            ],
+            [
+              "weight",
+              "10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "5 hits",
+      "style": {
+        "size": "subtitle",
+        "weight": "semibold"
+      }
+    },
+    {
+      "type": "text",
+      "text": "",
+      "spans": [
+        {
+          "text": "crit 4",
+          "color": "red",
+          "weight": "semibold"
+        },
+        {
+          "text": " · high 0",
+          "color": "orange",
+          "weight": "medium"
+        },
+        {
+          "text": " · mid 0",
+          "color": "amber",
+          "weight": "medium"
+        },
+        {
+          "text": " · low 1",
+          "color": "gray",
+          "weight": "regular"
+        }
+      ],
+      "style": {
+        "size": "caption"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1-02 KernelSU 内核模块",
+          "subtitle": "/proc/modules 含 kernelsu",
+          "trailing": "L1",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L2-11 /data/local/tmp 的内核模块",
+          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp/magic/g26…",
+          "trailing": "L2",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3-05 root 管理器已安装",
+          "subtitle": "com.sukisu.nova",
+          "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3-21 月虹 / zn- 系隐藏框架",
+          "subtitle": "进程：zn-daemon, zn-nsdaemon-zygote, zn-zygisk-companion64 YHGames · 包：roro.stella…",
+          "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L4-02 开发者选项",
+          "subtitle": "development_settings_enabled=1",
+          "trailing": "L4",
+          "tone": "bad",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "13 skipped",
+      "style": {
+        "size": "subtitle",
+        "weight": "semibold",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1-16 内核符号表可见性",
+          "subtitle": "kallsyms 读不到（kptr_restrict 生效，属正常加固）",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-19 kernel cmdline 注入参数",
+          "subtitle": "/proc/cmdline 不可读（高版本默认限制）",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-22 system-as-root / system_other",
+          "subtitle": "属性缺失",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-23 recovery 二进制与服务",
+          "subtitle": "recovery 路径不可读（3 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-04 刷机框架目录",
+          "subtitle": "/data/adb 不可读，无法枚举",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-05 root 授权数据库",
+          "subtitle": "不存在或不可读",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-15 刷机残留（recovery / TWRP）",
+          "subtitle": "刷机目录不可读（3 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-16 OTA / 更新引擎痕迹",
+          "subtitle": "OTA 目录不可读（5 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-10 Zygisk / Riru 模块目录",
+          "subtitle": "/data/adb 不可读，无法枚举",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-11 Magisk / KSU 模块清单",
+          "subtitle": "/data/adb 不可读",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-23 系统进程可执行文件异常",
+          "subtitle": "系统进程 exe 读不到（shell 权限限制）",
+          "tone": "muted"
+        },
+        {
+          "title": "L4-20 双采样一致性",
+          "subtitle": "未开启双采样（加 --paranoid 再跑一次可判定）",
+          "tone": "muted"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "+1",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "刚刚 · 91 项 · 23531ms",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "actions",
+      "items": [
+        {
+          "label": "Rescan",
+          "action": "rescan"
+        }
+      ]
+    }
+  ]
+}
