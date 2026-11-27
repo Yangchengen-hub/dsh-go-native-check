@@ -7,8 +7,13 @@
 #   sh install.sh --skill-only       只装技能，不装插件
 #   sh install.sh --dry              只打印要做什么，不改任何文件
 #
-# 一行安装（已发布到 GitHub 后）：
-#   curl -fsSL https://raw.githubusercontent.com/YG/dsh-go-native-check/main/install.sh | sh
+# 一行安装（二选一，都只用 codeload：raw.githubusercontent 在部分网络会被重置）：
+#   curl -fsSL https://codeload.github.com/Yangchengen-hub/dsh-go-native-check/tar.gz/refs/heads/main | tar xz
+#   cd dsh-go-native-check-main && sh install.sh
+#
+# 或者直接跑远程脚本：
+#   sh -c "$(curl -fsSL https://codeload.github.com/Yangchengen-hub/dsh-go-native-check/tar.gz/refs/heads/main | tar xzO --wildcards '*/install.sh')"
+
 #
 # 它做三件事：
 #   1. 把包放到 $DSH_HOME/dsh-go/plugins/dsh-go-native-check（引擎重置时保留）
@@ -64,9 +69,16 @@ elif [ -n "$HERE" ] && [ -f "$HERE/package.json" ] && grep -q "\"name\": *\"$PKG
   say "▸ 包源：本地目录 $SRC"
 else
   # curl | sh 时 $0 不是文件，本地也没有仓库：从 GitHub 取源码包
-  REPO="${DSH_NATIVE_CHECK_REPO:-YG/dsh-go-native-check}"
+  REPO="${DSH_NATIVE_CHECK_REPO:-Yangchengen-hub/dsh-go-native-check}"
   BRANCH="${DSH_NATIVE_CHECK_BRANCH:-main}"
-  URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH"
+  # codeload 比 raw.githubusercontent 稳（后者在国内常被 reset）。
+  # 需要镜像时：DSH_NATIVE_CHECK_MIRROR=https://ghproxy.net/https://github.com
+  MIRROR="${DSH_NATIVE_CHECK_MIRROR:-}"
+  if [ -n "$MIRROR" ]; then
+    URL="$MIRROR/$REPO/archive/refs/heads/$BRANCH.tar.gz"
+  else
+    URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH"
+  fi
   say "▸ 包源：$REPO@$BRANCH"
   TMP=$(mktemp -d) || die "建不了临时目录"
   say "  下载中 …"

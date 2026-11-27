@@ -2,30 +2,39 @@
 
 **刷机环境检测**：以最严苛的口径判断一台 Android 设备是否处于「已解锁 / 已刷机 / 已改机」状态。
 
-80 项分层检查，逐条给 `pass / fail / skip` + 原始证据 + 处置。只读采集，不写设备、不联网。
+91 项分层检查，逐条给 `pass / fail / skip` + 原始证据 + 处置。只读采集，不写设备、不联网。
 
-给 [dsh-go](https://github.com/deepseek-ai/dsh) 手机客户端做的：装完就有输入框上方的「刷机检测」胶囊、原生结果面板、模型可调的 `flash_check` 工具，以及一本能被 AI **逐条执行**的技能书 `skills/native-check/SKILL.md`（843 行，由检查表生成）。
+给 [dsh-go](https://github.com/deepseek-ai/dsh) 手机客户端做的：装完就有输入框上方的「刷机检测」胶囊、原生结果面板、模型可调的 `flash_check` 工具，以及一本能被 AI **逐条执行**的技能书 `skills/native-check/SKILL.md`（844 行，由检查表生成）。
 
 ## 一行安装
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YG/dsh-go-native-check/main/install.sh | sh
+curl -fsSL https://codeload.github.com/Yangchengen-hub/dsh-go-native-check/tar.gz/refs/heads/main | tar xz
+cd dsh-go-native-check-main && sh install.sh
 ```
 
-或在本仓库目录：`sh install.sh`。装完在 App 的「引擎」页重启一次引擎，然后说一句「**这机器刷过没，按最严的口径查一遍**」。
+不落地直接跑远程脚本：
+
+```sh
+sh -c "$(curl -fsSL https://codeload.github.com/Yangchengen-hub/dsh-go-native-check/tar.gz/refs/heads/main | tar xzO --wildcards '*/install.sh')"
+```
+
+> 用 `codeload.github.com` 而不是 `raw.githubusercontent.com`：后者在部分网络会被 reset。需要镜像时设 `DSH_NATIVE_CHECK_MIRROR=https://ghproxy.net/https://github.com`。
+
+装完在 App 的「引擎」页重启一次引擎，然后说一句「**这机器刷过没，按最严的口径查一遍**」。
 
 npm（发布后）：`dsh plugin --profile web add dsh-go-native-check`
 
-## 80 项按「刷机链路」分层
+## 91 项按「刷机链路」分层
 
 刷机是一条有顺序的链：`开发者选项 → OEM 解锁 → fastboot unlock → 刷 vbmeta/关 verity → 刷 recovery/ROM/GSI → 装 root → 装模块`。每一步都留痕，越靠后越难作假。
 
 | 层 | 项数 | 查什么 | 权重 |
 |---|---|---|---|
-| **L1 引导链与系统镜像** | 24 | `ro.boot.*` 引导链状态、vbmeta、verity、内核模块（KSU/APatch/隐藏系）、mount 异常、kallsyms、init rc、cmdline、**各分区 fingerprint 一致性**、recovery 二进制、build 类型/签名/编译者 | 40 |
+| **L1 引导链与系统镜像** | 26 | `ro.boot.*` 引导链状态、vbmeta、verity、内核模块（KSU/APatch/隐藏系）、mount 异常、kallsyms、init rc、cmdline、**各分区 fingerprint 一致性**、recovery 二进制、build 类型/签名/编译者 | 40 |
 | **L2 提权与分区完整性** | 16 | `su` 通道与 8 个落点、`/data/adb` 与框架目录、授权 db、守护进程、SELinux、**各分区是否 rw**、老式 root 目录、tmp 落地物与 `.ko`、busybox、adbd 身份、recovery/TWRP 残留、OTA 痕迹 | 30 |
-| **L3 刷机工具与模块** | 20 | zygisk/frida/xposed 进程、注入端口、管理器与框架包、**刷机工具包**、改机伪装工具、注入 so、模块目录与清单、init 服务、SELinux 上下文、recovery 启动标志、Treble/GSI、A/B 槽位 | 20 |
-| **L4 环境一致性** | 20 | 型号/设备名/品牌/产品名自相矛盾、指纹与机型对应、补丁与构建时间倒挂、CPU 与 ABI、基带、传感器、模拟器/云机特征、**双采样一致性** | 10 |
+| **L3 刷机工具与模块** | 26 | zygisk/frida/xposed 进程、注入端口、管理器与框架包、**刷机工具包**、改机伪装工具、注入 so、模块目录与清单、init 服务、SELinux 上下文、recovery 启动标志、Treble/GSI、A/B 槽位 | 20 |
+| **L4 环境一致性** | 23 | 型号/设备名/品牌/产品名自相矛盾、指纹与机型对应、补丁与构建时间倒挂、CPU 与 ABI、基带、传感器、模拟器/云机特征、**双采样一致性** | 10 |
 
 评分：每层 ≥1 条命中即计满该层权重，同层不叠加。
 `0` → **原厂** ｜ `<20` → 轻微改动 ｜ `<50` → 明显改动 ｜ 其余 **已刷机**。
@@ -45,11 +54,12 @@ npm（发布后）：`dsh plugin --profile web add dsh-go-native-check`
 
 - 设备：HONOR NLA-AL00 · Android 15 (SDK 35) · 补丁 2026-08-01
 - 引导：verifiedboot=green · flash_locked=1 · verity=enforcing · SELinux=Enforcing
-- 采样：80 项检查（命中 4 · 通过 65 · 未判定 11）
+- 采样：91 项检查（命中 5 · 通过 73 · 未判定 13）
 
 L1 ✖ L1-02  /proc/modules 含 kernelsu
 L2 ✖ L2-11  /data/local/tmp 下 10 个 .ko（kernelsu-honor.ko 等）
 L3 ✖ L3-05  com.sukisu.nova 已安装
+L3 ✖ L3-21  月虹 / zn- 系隐藏框架（zn-daemon、roro.stellar.yuehong）
 L4 ✖ L4-02  开发者选项开着
 ```
 
@@ -103,11 +113,11 @@ npm run preview      # 渲染 docs/preview/*.png（真机数据用 node tools/pr
 
 ## 技能书就是执行手册
 
-`skills/native-check/SKILL.md`（843 行）不是介绍文档，是**检查清单 + 执行协议**：
+`skills/native-check/SKILL.md`（844 行）不是介绍文档，是**检查清单 + 执行协议**：
 
 - 「执行协议」9 条：一次采集逐条判定、三种状态分开报、不许靠名字定罪、每条要指回证据、同一痕迹只算一次、区分「装了」和「在跑」、逐条列完、只读、改完必须复测
 - 「按刷机链路分层」：链路六步 → 每步留下什么痕迹 → 对应哪条检查
-- 80 项逐条展开：为什么这条能证明刷过 / 怎么查（到 `%%TAG%%`）/ 别误判 / 性质
+- 91 项逐条展开：为什么这条能证明刷过 / 怎么查（到 `%%TAG%%`）/ 别误判 / 性质
 - 「判读」：`skip` 的三种成因分别怎么说
 - 「误报清单」12 条：OEM 模块、整机与分区 fingerprint 不同号、`ro.build.product=NLAL` 与 device `HNNLA-M3` 不同、`/debug_ramdisk`、`build.host=cn-bj-tx-*`…
 - 「处置路线」：按目标选做法（只想不被当刷机 / 清 root / 清残留 / 回未解锁 / 改机属性无法修回 / 验机）
@@ -118,12 +128,12 @@ npm run preview      # 渲染 docs/preview/*.png（真机数据用 node tools/pr
 ## 用法
 
 ```sh
-node bin/native-check.mjs                  # 80 项全表
+node bin/native-check.mjs                  # 91 项全表
 node bin/native-check.mjs --brief          # 只列命中
 node bin/native-check.mjs --paranoid       # 双采样（最严苛）
 node bin/native-check.mjs --checks L1      # 只跑引导链层
 node bin/native-check.mjs --checks L1-02,L3-05
-node bin/native-check.mjs --list           # 列出 80 项
+node bin/native-check.mjs --list           # 列出 91 项
 node bin/native-check.mjs --json           # 机器可读
 ```
 
@@ -159,7 +169,7 @@ ss -ltn · ps -A · pm list packages · settings get global · ip addr · wm siz
 ```
 lib/capture.mjs   采集（一次 adb shell，52 个探针，%%TAG%% 分块）
 lib/parse.mjs     解析（失败只记「未知」；Permission denied 与 No such file 分开统计）
-lib/checks.mjs    检查表（80 项）                        ← 改口径改这里
+lib/checks.mjs    检查表（91 项）                        ← 改口径改这里
 lib/judge.mjs     判定（探针缺失即 skip、层权重、逐条报告）
 lib/scan.js       入口（含双采样比对）
 lib/tool.js       flash_check / flash_check_list + 工具卡
@@ -185,6 +195,6 @@ rm -rf ~/.dsh/dsh-go/plugins/dsh-go-native-check ~/.dsh/skills/native-check
 
 ## 发布前要改
 
-`install.sh` 的 `DSH_NATIVE_CHECK_REPO`（默认 `YG/dsh-go-native-check`）与 `package.json` 的 `repository/homepage/bugs`。然后 `git tag v0.1.0 && npm publish`（`private: false`，`files` 已列好）。
+仓库已发布：<https://github.com/Yangchengen-hub/dsh-go-native-check>。Fork 后要改 `install.sh` 的 `DSH_NATIVE_CHECK_REPO` 与 `package.json` 的 `repository/homepage/bugs`，再 `git tag vX.Y.Z && npm publish`（`private: false`，`files` 已列好）。
 
 MIT.

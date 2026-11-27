@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-native-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "刷机环境检测：以最严苛口径判断这台 Android 设备是否已解锁 / 已刷机 / 已改机。80 项分层检查（引导链与系统镜像 24、提权与分区完整性 16、刷机工具与模块 20、环境一致性 20），逐条给证据与处置；支持双采样比对。只读采集，不改系统、不写 /data、不联网。",
   "type": "module",
@@ -20,7 +20,7 @@
     }
   },
   "license": "MIT",
-  "author": "YG",
+  "author": "Yangchengen-hub",
   "keywords": [
     "dsh-go",
     "android",
@@ -88,10 +88,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YG/dsh-go-native-check.git"
+    "url": "git+https://github.com/Yangchengen-hub/dsh-go-native-check.git"
   },
-  "homepage": "https://github.com/YG/dsh-go-native-check#readme",
+  "homepage": "https://github.com/Yangchengen-hub/dsh-go-native-check#readme",
   "bugs": {
-    "url": "https://github.com/YG/dsh-go-native-check/issues"
+    "url": "https://github.com/Yangchengen-hub/dsh-go-native-check/issues"
   }
 }
