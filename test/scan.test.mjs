@@ -89,8 +89,8 @@ test('splitBlocks 不被内容里的 % 打乱', () => {
   assert.equal(b.get('SETTINGS').split('---').length, 4)
 })
 
-test('检查表完整性：91 项、id 唯一、每项有 why/how/severity', () => {
-  assert.equal(CHECKS.length, 91)
+test('检查表完整性：97 项、id 唯一、每项有 why/how/severity', () => {
+  assert.equal(CHECKS.length, 97)
   const ids = new Set()
   for (const c of CHECKS) {
     assert.ok(!ids.has(c.id), `重复 id ${c.id}`)
@@ -101,10 +101,10 @@ test('检查表完整性：91 项、id 唯一、每项有 why/how/severity', () 
     assert.ok(LAYERS[c.layer], `${c.id} layer 非法`)
   }
   // 分层数量
-  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 26)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 28)
   assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 16)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 26)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 23)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 28)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 25)
 })
 
 test('脏设备：四层全命中、判 HIGH', () => {
@@ -173,10 +173,10 @@ test('读不到记 skip，不当成干净', () => {
 })
 
 test('selectChecks 支持层、通配与逗号', () => {
-  assert.equal(selectChecks('L1').length, 26)
-  assert.equal(selectChecks('L1-*').length, 26)
+  assert.equal(selectChecks('L1').length, 28)
+  assert.equal(selectChecks('L1-*').length, 28)
   assert.equal(selectChecks('L1-02,L3-03').length, 2)
-  assert.equal(selectChecks('').length, 91)
+  assert.equal(selectChecks('').length, 97)
 })
 
 test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误报', () => {
@@ -255,4 +255,48 @@ test('构建时间按属性时区换算：CST 不误报', () => {
   // 同一字符串配一个差 20 小时的 epoch → 命中
   const bad = evaluate(captureFacts(splitBlocks(mk('Wed Sep  9 18:31:25 CST 2026', 1788949885 - 20 * 3600))))
   assert.equal(bad.items.find((i) => i.id === 'L1-25').state, 'fail')
+})
+
+test('交叉验证：两源矛盾判 conflict，规则覆盖 6 条', async () => {
+  const { crossValidate, RULES } = await import('../lib/crosscheck.mjs')
+  assert.equal(RULES.length, 6)
+  const f = captureFacts(splitBlocks(DIRTY))
+  const r = crossValidate(f)
+  assert.equal(r.results.length, 6)
+  // DIRTY 夹具：/proc/modules 有 kernelsu 与 susfs；/sys/module 只有 kernelsu/susfs/mtk_fpsgo
+  // → 两源一致（都指向已加载），X1 应为 conflict（一致指向 root 框架）
+  const x1 = r.results.find((x) => x.id === 'X1')
+  assert.equal(x1.state, 'conflict')
+  assert.match(x1.evidence, /一致指向|矛盾|sysfs/)
+})
+
+test('交叉验证：两源一致时判 agree', async () => {
+  const { crossValidate } = await import('../lib/crosscheck.mjs')
+  const clean = blocksOf({
+    MODULES: 'mtk_fpsgo 99 1 - Live',
+    MODDIRS: 'mtk_fpsgo',
+    PROPS: '[ro.build.version.incremental]: [1]',
+    PPROP: '[ro.product.build.id]: [X]\n---\n1',
+    PRIVAPP: 'Settings\n---\n2',
+    BTIME: 'btime 1000\n---\n500 100\n---\n1500',
+  })
+  const r = crossValidate(captureFacts(splitBlocks(clean)))
+  assert.equal(r.verdict, 'CONSISTENT')
+  assert.ok(r.conflicts === 0)
+})
+
+test('防篡改：报告摘要能识别正文改动', async () => {
+  const { attachIntegrity, verifyMarkdown, digestOf, codeManifest, verifyCode, writeManifest } = await import('../lib/integrity.mjs')
+  const rep = { verdict: 'HIGH', score: 60, layers: [{ id: 'L1', weight: 40, fail: 1, skip: 0, total: 28 }], items: [{ id: 'L1-02', state: 'fail', evidence: 'kernelsu' }], cross: { results: [] }, facts: { device: 'X' } }
+  const body = '# 报告\n\n命中 1 项\n'
+  const sealed = attachIntegrity(rep, body)
+  assert.match(sealed.markdown, /digest=sha256:[0-9a-f]{64} body=sha256:[0-9a-f]{64}/)
+  assert.equal(verifyMarkdown(sealed.markdown).ok, true)
+  // 改一个字就应判篡改
+  const tampered = sealed.markdown.replace('命中 1 项', '命中 0 项')
+  const v = verifyMarkdown(tampered)
+  assert.equal(v.ok, false)
+  assert.equal(v.tampered, true)
+  // 同一报告对象两次算出的 digest 必须相同（与时间戳无关）
+  assert.equal(digestOf(rep), digestOf({ ...rep, meta: { at: 'other' } }))
 })
