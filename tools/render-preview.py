@@ -373,6 +373,8 @@ if __name__ == "__main__":
     render(os.path.join(PREVIEW, "tool-card.json"), os.path.join(PREVIEW, "tool-card.png"), scale=scale)
     if os.path.exists(os.path.join(PREVIEW, "panel-pass.json")):
         render(os.path.join(PREVIEW, "panel-pass.json"), os.path.join(PREVIEW, "panel-pass.png"), scale=scale)
+    if os.path.exists(os.path.join(PREVIEW, "welcome.json")):
+        render(os.path.join(PREVIEW, "welcome.json"), os.path.join(PREVIEW, "welcome.png"), scale=scale)
     if os.path.exists(os.path.join(PREVIEW, "about.json")):
         render(os.path.join(PREVIEW, "about.json"), os.path.join(PREVIEW, "about.png"), scale=scale)
     if os.path.exists(os.path.join(PREVIEW, "tool-card-pass.json")):

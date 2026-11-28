@@ -87,6 +87,7 @@ const cleanCache = { at: Date.now(), report: SAMPLE_CLEAN, error: '', ago: 'åˆšå
 const panelPass = toPanelView(cleanCache, { locale: 'zh' })
 const cardPass = toToolCard(SAMPLE_CLEAN)
 
+const welcome = toPanelView({ at: 0, report: null, error: '', ago: '', count: 91 }, { locale: 'zh' })
 const about = aboutView('zh', contactThumbs())
 const aboutEn = aboutView('en', contactThumbs())
 
@@ -101,6 +102,7 @@ if (toStdout) {
   fs.writeFileSync(path.join(OUT, 'tool-card.json'), `${JSON.stringify(card, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'panel-pass.json'), `${JSON.stringify(panelPass, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'about.json'), `${JSON.stringify(about, null, 2)}\n`)
+  fs.writeFileSync(path.join(OUT, 'welcome.json'), `${JSON.stringify(welcome, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'tool-card-pass.json'), `${JSON.stringify(cardPass, null, 2)}\n`)
   const bytes = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8')
   process.stdout.write(

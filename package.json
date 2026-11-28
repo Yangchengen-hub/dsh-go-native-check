@@ -64,8 +64,8 @@
         {
           "id": "flash-check",
           "label": {
-            "zh": "刷机检测",
-            "en": "Flash"
+            "zh": "开始检测",
+            "en": "Scan"
           },
           "icon": "bug"
         }
@@ -105,6 +105,18 @@
           },
           "icon": "heart",
           "panel": "about"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "flash-status",
+          "icon": "bug",
+          "panel": "flash"
+        }
+      ],
+      "turn.note": [
+        {
+          "id": "flash-note"
         }
       ]
     }
