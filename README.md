@@ -3,7 +3,7 @@
 > **极风工作室（Jifeng Studio）** 出品 · **开源公益项目** · MIT License
 > 状态：**已发布 v0.2.0** · 114 项检查 · [更新日志](CHANGELOG.md)
 
-一句话：**113 项只读检查，判断一台 Android 手机到底解锁没有、刷过没有、改过没有**——逐条给证据和处置，读不到的项如实标成「未判定」，不糊弄。
+一句话：**114 项只读检查，判断一台 Android 手机到底解锁没有、刷过没有、改过没有**——逐条给证据和处置，读不到的项如实标成「未判定」，不糊弄。
 
 装在 dsh-go 手机 App 里，装完就能用；也能当命令行工具单独跑。
 
@@ -14,7 +14,7 @@
 - [一、这是什么](#一这是什么)
 - [二、名称与术语](#二名称与术语建议先读)
 - [三、亮点](#三亮点)
-- [四、它查什么：91 项 / 四层](#四它查什么91-项--四层)
+- [四、它查什么：114 项 / 四层](#四它查什么114-项--四层)
 - [五、安装](#五安装)
 - [六、使用](#六使用)
 - [七、怎么读报告](#七怎么读报告)
@@ -31,7 +31,6 @@
 - [十八、开源公益](#十八开源公益)
 - [十九、版权](#十九版权)
 - [附：文档索引](#附文档索引)
-- [附：给开发者](#附给开发者)
 
 ---
 
@@ -39,7 +38,7 @@
 
 刷机这件事留下的痕迹是分层的：解锁 bootloader 改的是引导链，刷 ROM 改的是分区，装 root 改的是内核或系统目录，装隐藏模块改的是运行时视图。**每一层的痕迹，能藏的程度完全不同。**
 
-这个工具按这四层去查，一共 91 项：
+这个工具按这四层去查，一共 114 项：
 
 - **只读**：不写 `/data`、不改系统属性、不关 SELinux、不卸载任何东西、不联网
 - **逐条**：每一项都有 ID（`L1-02` 这种）、命令、判据、命中证据、处置建议
@@ -60,7 +59,7 @@
 | **刷机环境检测** | 中文产品名，界面上显示的就是这个。 |
 | **flash_check** | 模型可调用的**工具名**（英文，给模型看的）。 |
 | **关于极风 / About** | 联系方式卡片的面板名。 |
-| **L1 / L2 / L3 / L4** | 四个检测层，见[第四节](#四它查什么91-项--四层)。 |
+| **L1 / L2 / L3 / L4** | 四个检测层，见[第四节](#四它查什么114-项--四层)。 |
 | **权重 40 / 30 / 20 / 10** | 每层命中后计入的风险分。层内不叠加（原因见[第七节](#七怎么读报告)）。 |
 | **pass / fail / skip** | 每项检查的三种结果：通过 / 命中 / **读不到、未判定**。 |
 | **skip** | 重点：**不等于干净**。权限读不到就记 skip，绝不当成通过。 |
@@ -71,7 +70,7 @@
 
 ## 三、亮点
 
-1. **91 项，不是 9 项。** 从引导链属性到 `service list` 的 binder 服务名，逐条落到可执行命令上。
+1. **114 项，不是 9 项。** 从引导链属性到 `service list` 的 binder 服务名，逐条落到可执行命令上。
 2. **分区指纹分组比对**——只换过 `vendor` 或只换过 `system`，`build.id` 就会和同批分区不同。这是抓「混刷」最有效的一招，纯用户态 root 方案改不了它。
 3. **双采样抓动态伪造**。同一台机器连采两次，属性必须一致；不一致只可能是 hook 在改属性或容器重建。
 4. **时间链校验。** `ro.build.date` 与 `date.utc` 按时区换算比对（`CST` 既可能是 +8 也可能是 −6，两个候选都试）、内核编译时间与系统构建时间、增量号内嵌日期、分区补丁级别——改时间的工具常只改一处。
@@ -79,14 +78,14 @@
 6. **进程劫持检测。** `service list` 里异常命名的 binder 服务、系统进程 `exe` 是否跑到 `/data`、SystemUI/Settings 的 `codePath` 与签名。
 7. **密钥证明伪造检测。** `keybox.xml`、Play Integrity Fix、TrickyStore、KeyAttestation——刷机圈让 attestation「继续通过」的那套东西。
 8. **隐藏框架专项。** 「月虹」这类一键隐藏模块的三件套：`zn-` 前缀 init 守护进程、`roro.stellar.*` 包、模块目录，任一命中即报。
-9. **skip 语义严格。** 探针没返回数据就判 skip，报告里单列一块「读不到，不计分」。**把读不到当干净是这类报告最贵的错**，这里从结构上堵死。
+9. **skip 语义严格。** 读不到的东西直接判「未判定」，不猜，报告里单列一块「读不到，不计分」。**把读不到当干净是这类报告最贵的错**，这里从结构上堵死。
 10. **技能书是执行手册，不是介绍。** 869 行、12 章，AI 按条执行；检查表由代码生成（`gen-skill.mjs --check` 防漂移）。
 11. **卡片能看。** 判定大字 + 环形风险分 + 四层小卡 + 命中/未判定分块；三处入口（状态条、回合脚注、胶囊）装完即可见。
-12. **只读、不联网、可复核。** 58 个探针一次 `adb shell` 跑完，全部读操作；每条结论都能自己再验一遍。
+12. **只读、不联网、可复核。** 一次扫描跑完全部检查，全部是读操作；每条结论都能自己再验一遍。
 
 ---
 
-## 四、它查什么：91 项 / 四层
+## 四、它查什么：114 项 / 四层
 
 刷机是一条有顺序的链：`开发者选项 → OEM 解锁 → fastboot unlock → 刷 vbmeta/关 verity → 刷 recovery/ROM/GSI → 装 root → 装模块`。每一步都留痕，越靠后越难作假。
 
@@ -97,7 +96,7 @@
 | **L3 刷机工具与模块** | 34 | zygisk/frida/xposed 进程、注入端口、管理器包、刷机工具包、改机伪装工具、注入 so、模块清单、init 服务、SELinux 上下文、binder 劫持、系统进程/应用、keybox 伪造、系统 CA、月虹框架 | 20 |
 | **L4 环境一致性** | 26 | 机型四向交叉、品牌/指纹对应、补丁与构建时间倒挂、增量号日期、分区补丁级别、CPU 与 ABI、基带、传感器、模拟器/云机特征、双采样一致性 | 10 |
 
-完整 91 条在技能书 `skills/native-check/SKILL.md`（每项写明：为什么这条能证明刷过 / 怎么查 / 别误判 / 性质）。
+完整 114 条在技能书 `skills/native-check/SKILL.md`（每项写明：这条能证明什么 / 怎么查 / 什么情况算误报）。
 
 ---
 
@@ -173,14 +172,16 @@ dsh plugin --profile web add dsh-go-native-check
 | `paranoid` | 双采样（耗时翻倍，最严苛） |
 | `brief` | 只回命中摘要 |
 
-### 命令行（不装插件也能用）
+### 命令行（习惯用终端的人）
+
+不装插件也能跑，输出是同一份报告。
 
 ```sh
-node bin/native-check.mjs                  # 91 项全表
+node bin/native-check.mjs                  # 114 项全表
 node bin/native-check.mjs --brief          # 只列命中
 node bin/native-check.mjs --paranoid       # 双采样
 node bin/native-check.mjs --checks L1      # 只跑引导链层
-node bin/native-check.mjs --list           # 列出 91 项清单
+node bin/native-check.mjs --list           # 列出 114 项清单
 node bin/native-check.mjs --json           # 机器可读
 ```
 
@@ -225,7 +226,7 @@ node bin/native-check.mjs --json           # 机器可读
 ### 一个真实例子
 
 ```text
-已刷机 100/100 · 91 项（命中 5 · 通过 73 · 未判定 13）
+已刷机 100/100 · 114 项（确认存在 10 · 未见异常 90 · 未判定 14）
 L1-02  /proc/modules 含 kernelsu
 L2-11  /data/local/tmp 下 10 个 .ko
 L3-05  com.example.rootmgr 已安装
@@ -246,7 +247,7 @@ L4-02  开发者选项
 没 root 时，以下项会判 **skip**（不是 pass）：`/data/adb` 及其子目录、`/cache/recovery`、`/data/misc/recovery`、OTA 目录、`/proc/kallsyms`、`/proc/cmdline`、系统进程 `exe`。想判定这些，需要 root 侧复核——报告里每条的「怎么查」都写了命令。
 
 ### 3. skip ≠ 干净
-如果 L1/L2 全是 skip，**不能说「未发现刷机痕迹」**。工具本身从结构上避免了这种误读：探针没返回数据就强制 skip。
+如果 L1/L2 全是 skip，**不能说「未发现刷机痕迹」**。工具本身从结构上避免了这种误读：读不到就强制标「未判定」。
 
 ### 4. 已知误报与例外（判之前先排除）
 | 现象 | 为什么不是命中 |
@@ -297,7 +298,7 @@ A：静态伪造改不掉「两次采样一致」这个约束。两次不一致�
 A：能。`--checks L1` 或工具参数 `checks: "L1"`；单项用 `L1-02,L3-05`。
 
 **Q：会不会读写我的手机？**
-A：不会。58 个探针全是读命令（`cat`、`getprop`、`ls`、`ps`、`dumpsys`、`settings get`），不写 `/data`、不改属性、不联网。
+A：不会。全部是读命令（`cat`、`getprop`、`ls`、`ps`、`dumpsys`、`settings get`），不写 `/data`、不改属性、不联网。
 
 **Q：装完看不到状态条/胶囊？**
 A：先在「引擎」页重启一次引擎；再确认当前主机是本机（`/etc/dsh-app/runtime.json` 存在才有原生界面能力）。
@@ -379,11 +380,13 @@ node bin/native-check.mjs --verify report.md
 ### 代码自检
 
 ```sh
-node bin/native-check.mjs --manifest   # 生成 integrity.json（13 个文件的 sha256）
-node bin/native-check.mjs --selftest   # 校验本机代码与清单是否一致
+node bin/native-check.mjs --manifest   # 给当前这份代码拍个指纹
+node bin/native-check.mjs --selftest   # 复核代码有没有被改过
 ```
 
-`--selftest` 会列出被改动、被删除、清单外新增的文件。它不是数字签名（没有私钥，挡不住有意的重写再算一遍摘要），**它挡的是无痕改动**：改一个数字就留下摘要不一致的痕迹。
+它会列出被改动、被删除、以及清单外新增的文件。
+
+**说清能挡什么**：这不是数字签名（没有私钥，挡不住有意的重写再算一遍摘要），它挡的是「无痕改动」——改一个数字就留下痕迹。
 
 ---
 
@@ -489,7 +492,7 @@ root 判读：临时 + 永久 root → SukiSU / KSU 衍生（强） · 临时提
 - **它是什么**：一句话说明这东西的作用（为什么会被检出）
 - **对症处置**：具体命令或操作步骤，不是「建议处理」
 
-21 个高频项有专门写的处置（`lib/checks.mjs` 的 `fix` 字段），其余用层级模板。
+21 个最常见的项目写了专门的处置步骤（具体到命令），其余给出通用方向。
 
 ---
 
@@ -550,7 +553,7 @@ node bin/native-check.mjs --intake ./out      # 指定目录
 | **不收集任何数据** | 不联网、不上报、无遥测、无账号、无激活。检测结果只留在你自己的机器上。 |
 | **不需要关注或加群** | QQ 群和 Telegram 只是交流渠道。不加群、不关注，全部功能照常可用。 |
 | **赞赏纯自愿** | 赞赏码是打赏，不是付费墙：不打赏不影响任何功能，也不解锁任何东西。 |
-| **代码可审计** | MIT 开源，全部逻辑（58 个探针、91 条判据）都在 `lib/` 里，可逐行核对、可 fork、可二次开发。 |
+| **代码可审计** | MIT 开源，全部检测逻辑公开，可逐行核对、可 fork、可二次开发。 |
 | **报告归你** | 你跑出来的检测报告归你所有，随便分发、随便改。 |
 
 **一点必要的说明**：MIT 许可证允许任何人自由使用本项目，**包括商业用途**——这是许可证给的自由，我们不能也不会限制。上面这些是**极风工作室自己的立场**：原版永久免费、不设付费功能。如果哪天你看到有人把这份代码包装成收费服务，那不是我们做的。
@@ -575,49 +578,8 @@ node bin/native-check.mjs --intake ./out      # 指定目录
 | [检测覆盖对照表](docs/COVERAGE.md) | 114 项覆盖了哪些、本机哪些读不到、哪些明确不做——**回答「有没有漏」** |
 | [更新日志](CHANGELOG.md) | 每个版本改了什么、修了哪些误报（含误判原因） |
 | [安全与边界](SECURITY.md) | 报告摘要能挡什么/挡不住什么、数据流向、责任边界 |
-| [参与开发](CONTRIBUTING.md) | 怎么加检查项、六条规矩、测试与校验命令 |
+| [参与开发](CONTRIBUTING.md) | 想自己加检测项的人看（普通用户不用管） |
 | [技能书](skills/native-check/SKILL.md) | 958 行：执行协议 + 114 项逐条 + 判读 + 误报清单 + 附录 |
-
-## 附：给开发者
-
-### 结构
-
-```
-lib/capture.mjs   采集（一次 adb shell，58 个探针，%%TAG%% 分块）
-lib/parse.mjs     解析（失败只记「未知」；Permission denied 与 No such file 分开统计）
-lib/checks.mjs    检查表（91 项）                        ← 改口径改这里
-lib/judge.mjs     判定（探针缺失即 skip、层权重、逐条报告）
-lib/view.js       卡片（工具卡 / 面板 / 欢迎卡，v2 样式）
-lib/about.mjs     品牌、联系方式、关于卡（单一来源）
-lib/tool.js       flash_check / flash_check_list
-lib/scan.js       入口（含双采样比对）
-skills/native-check/SKILL.md   技能书（检查表由 checks.mjs 生成）
-tools/gen-skill.mjs            生成器（--check 防漂移）
-tools/preview.mjs + render-preview.py   卡片预览渲染
-bin/native-check.mjs           CLI
-install.sh                     一键安装
-```
-
-### 加一条检查项
-
-1. `lib/checks.mjs` 追加一条（`id / layer / title / severity / why / how / run / pitfall`），`how` 第一段写探针名（如 `MODULES → ...`）——探针缺失时会自动判 skip。
-2. 需要新数据就在 `lib/capture.mjs` 的 `TAGS` 加命令，并在 `lib/parse.mjs` 的 `captureFacts` 补字段。
-3. `npm test` → `node tools/gen-skill.mjs` → `node tools/gen-skill.mjs --check`。
-
-### 校验与预览
-
-```sh
-npm test                                   # 12 个测试
-node /path/to/dsh-go-plugin/kit/bin/check.mjs . --load --budget panel
-npm run preview                            # 渲染 docs/preview/*.png
-```
-
-### 待办（WIP）
-
-- [ ] `--attest`：联网校验 Google attestation 吊销列表
-- [ ] 收机验机模式：一次性快照 + 可导出报告
-- [ ] 真机确认新卡片渲染（当前引擎可能仍加载旧模块）
-- [ ] npm 发布（`private: false` 已备好）
 
 ---
 
