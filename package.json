@@ -43,6 +43,7 @@
     "docs",
     "docs/contact",
     "install.sh",
+    "integrity.json",
     "lib",
     "prompts",
     "skills",
@@ -125,7 +126,9 @@
     "test": "node --test test/scan.test.mjs",
     "gen:skill": "node tools/gen-skill.mjs",
     "check:skill": "node tools/gen-skill.mjs --check",
-    "preview": "node tools/preview.mjs --sample && python3 tools/render-preview.py"
+    "preview": "node tools/preview.mjs --sample && python3 tools/render-preview.py",
+    "manifest": "node bin/native-check.mjs --manifest",
+    "selftest": "node bin/native-check.mjs --selftest"
   },
   "repository": {
     "type": "git",
