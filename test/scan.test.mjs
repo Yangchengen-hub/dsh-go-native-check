@@ -453,3 +453,24 @@ test('intake：验机单含设备/结论/确认项/签字栏', async () => {
   assert.match(md, /复核人/)
   assert.match(md, /极风工作室/)
 })
+
+test('更新：语义版本比较', async () => {
+  const { compareVersions, currentVersion } = await import('../lib/update.mjs')
+  assert.equal(compareVersions('0.2.1', '0.2.0'), 1)
+  assert.equal(compareVersions('0.2.0', '0.2.0'), 0)
+  assert.equal(compareVersions('0.2.0', '0.3.0'), -1)
+  assert.equal(compareVersions('v0.2.10', '0.2.9'), 1, '10 应大于 9，不能按字符串比')
+  assert.equal(compareVersions('1.0.0', '0.9.9'), 1)
+  assert.match(currentVersion(), /^\d+\.\d+\.\d+/)
+})
+
+test('更新：查不到时不说「已是最新」', async () => {
+  const { checkLatest } = await import('../lib/update.mjs')
+  // 用一个必然失败的地址，模拟网络不可达
+  process.env.DSH_NATIVE_CHECK_REPO = 'invalid-repo-that-does-not-exist/xxx'
+  const r = await checkLatest({ force: true, timeoutMs: 5000 })
+  delete process.env.DSH_NATIVE_CHECK_REPO
+  assert.equal(r.ok, false)
+  assert.ok(r.reason)
+  assert.notEqual(r.latest, '0.0.0', '失败时不能编造版本号')
+})
