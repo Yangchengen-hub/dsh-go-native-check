@@ -89,8 +89,8 @@ test('splitBlocks 不被内容里的 % 打乱', () => {
   assert.equal(b.get('SETTINGS').split('---').length, 4)
 })
 
-test('检查表完整性：108 项、id 唯一、每项有 why/how/severity', () => {
-  assert.equal(CHECKS.length, 108)
+test('检查表完整性：113 项、id 唯一、每项有 why/how/severity', () => {
+  assert.equal(CHECKS.length, 113)
   const ids = new Set()
   for (const c of CHECKS) {
     assert.ok(!ids.has(c.id), `重复 id ${c.id}`)
@@ -101,10 +101,10 @@ test('检查表完整性：108 项、id 唯一、每项有 why/how/severity', ()
     assert.ok(LAYERS[c.layer], `${c.id} layer 非法`)
   }
   // 分层数量
-  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 29)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 31)
   assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 23)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 31)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 25)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 33)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 26)
 })
 
 test('脏设备：四层全命中、判 HIGH', () => {
@@ -173,10 +173,10 @@ test('读不到记 skip，不当成干净', () => {
 })
 
 test('selectChecks 支持层、通配与逗号', () => {
-  assert.equal(selectChecks('L1').length, 29)
-  assert.equal(selectChecks('L1-*').length, 29)
+  assert.equal(selectChecks('L1').length, 31)
+  assert.equal(selectChecks('L1-*').length, 31)
   assert.equal(selectChecks('L1-02,L3-03').length, 2)
-  assert.equal(selectChecks('').length, 108)
+  assert.equal(selectChecks('').length, 113)
 })
 
 test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误报', () => {
@@ -377,4 +377,25 @@ test('新增三项：overlay 改系统 / 日志提权 / native bridge', () => {
   assert.equal(st('L2-23'), 'fail')
   assert.equal(st('L3-30'), 'fail')
   assert.equal(st('L3-31'), 'fail')
+})
+
+test('新方向：内核参数 / kpatch 分区 / 内存映射 / HAL / 分区名', () => {
+  const mk = (extra) => captureFacts(splitBlocks(blocksOf(extra)))
+  // perf_event_paranoid=-1 与 ASLR 关掉 → 命中
+  const bad = evaluate(mk({ SYSCTL: 'randomize_va_space=0\nkptr_restrict=0\nperf_event_paranoid=-1\ndmesg_restrict=0' }))
+  assert.equal(bad.items.find((i) => i.id === 'L1-30').state, 'fail')
+  // 全 NA（不可读）→ skip，不是 pass
+  const na = evaluate(mk({ SYSCTL: 'randomize_va_space=NA\nkptr_restrict=NA\nperf_event_paranoid=NA\ndmesg_restrict=NA' }))
+  assert.equal(na.items.find((i) => i.id === 'L1-30').state, 'skip')
+  // kpatch 有内容 → 命中；空 → 通过
+  assert.equal(evaluate(mk({ KPART: 'kpatch_a mmcblk0p57 4096' })).items.find((i) => i.id === 'L1-31').state, 'fail')
+  assert.equal(evaluate(mk({ KPART: 'kpatch_a mmcblk0p57 0' })).items.find((i) => i.id === 'L1-31').state, 'pass')
+  // 内存映射：deleted + rwx → 命中
+  assert.equal(evaluate(mk({ MAPSX: '2\n---\n1' })).items.find((i) => i.id === 'L3-32').state, 'fail')
+  // HAL：标准命名不报、可疑命名要报
+  assert.equal(evaluate(mk({ HALV: 'audio.primary.mt6768.so\ngralloc.default.so\n---\n2' })).items.find((i) => i.id === 'L3-33').state, 'pass')
+  assert.equal(evaluate(mk({ HALV: 'libhook_inject.so\n---\n1' })).items.find((i) => i.id === 'L3-33').state, 'fail')
+  // 分区名：modem/super 不能误报
+  assert.equal(evaluate(mk({ PARTNAME: 'modem_a\nsuper' })).items.find((i) => i.id === 'L4-26').state, 'pass')
+  assert.equal(evaluate(mk({ PARTNAME: 'magisk_data' })).items.find((i) => i.id === 'L4-26').state, 'fail')
 })

@@ -1,7 +1,7 @@
 {
   "v": 2,
   "type": "stack",
-  "title": "已刷机 · 10/108 · HONOR NLA-AL00",
+  "title": "已刷机 · 11/113 · HONOR NLA-AL00",
   "accent": "red",
   "style": {
     "card": "surface",
@@ -91,7 +91,7 @@
       "items": [
         {
           "title": "L1 引导链与系统镜像",
-          "trailing": "1/29 · 未定 4",
+          "trailing": "2/31 · 未定 4",
           "tone": "bad",
           "icon": "warning"
         },
@@ -103,13 +103,13 @@
         },
         {
           "title": "L3 刷机工具与模块",
-          "trailing": "3/31 · 未定 3",
+          "trailing": "3/33 · 未定 3",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L4 环境一致性",
-          "trailing": "3/25 · 未定 2",
+          "trailing": "3/26 · 未定 2",
           "tone": "bad",
           "icon": "warning"
         }
@@ -120,7 +120,7 @@
     },
     {
       "type": "text",
-      "text": "命中 10 项",
+      "text": "命中 11 项",
       "style": {
         "size": "caption",
         "weight": "semibold",
@@ -138,15 +138,15 @@
           "icon": "warning"
         },
         {
-          "title": "L2-11 /data/local/tmp 的内核模块",
-          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp…",
-          "trailing": "L2",
+          "title": "L1-30 安全内核参数被放宽",
+          "subtitle": "perf_event_paranoid=-1（允许任何进程采样内核事件）",
+          "trailing": "L1",
           "tone": "bad",
           "icon": "warning"
         },
         {
-          "title": "L2-17 隐蔽位置的 su",
-          "subtitle": "/data/local/tmp/magic/pc98260-su",
+          "title": "L2-11 /data/local/tmp 的内核模块",
+          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp…",
           "trailing": "L2",
           "tone": "bad",
           "icon": "warning"
@@ -155,7 +155,7 @@
     },
     {
       "type": "text",
-      "text": "另有 7 项，打开面板看全表",
+      "text": "另有 8 项，打开面板看全表",
       "style": {
         "size": "caption",
         "color": "gray"
@@ -163,7 +163,7 @@
     },
     {
       "type": "text",
-      "text": "共 108 项 · 命中 10 · 未判定 13",
+      "text": "共 113 项 · 命中 11 · 未判定 13",
       "style": {
         "size": "caption",
         "color": "gray"

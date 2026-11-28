@@ -107,11 +107,11 @@
       "items": [
         {
           "title": "L1 引导链",
-          "badge": "1/29",
+          "badge": "2/31",
           "rows": [
             [
               "fail",
-              "1"
+              "2"
             ],
             [
               "skip",
@@ -143,7 +143,7 @@
         },
         {
           "title": "L3 刷机工具",
-          "badge": "3/31",
+          "badge": "3/33",
           "rows": [
             [
               "fail",
@@ -161,7 +161,7 @@
         },
         {
           "title": "L4 环境一致",
-          "badge": "3/25",
+          "badge": "3/26",
           "rows": [
             [
               "fail",
@@ -184,7 +184,7 @@
     },
     {
       "type": "text",
-      "text": "10 hits",
+      "text": "11 hits",
       "style": {
         "size": "subtitle",
         "weight": "semibold"
@@ -195,7 +195,7 @@
       "text": "",
       "spans": [
         {
-          "text": "crit 7",
+          "text": "crit 8",
           "color": "red",
           "weight": "semibold"
         },
@@ -225,6 +225,13 @@
         {
           "title": "L1-29 内核模块模板文件",
           "subtitle": "9 个：ksm-g2e1f-base.ko, ksm-gce849-base.ko, ksm-g5859-base.ko, ksm-g3306-base.ko…",
+          "trailing": "L1",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L1-30 安全内核参数被放宽",
+          "subtitle": "perf_event_paranoid=-1（允许任何进程采样内核事件）",
           "trailing": "L1",
           "tone": "bad",
           "icon": "warning"
@@ -384,7 +391,7 @@
     },
     {
       "type": "text",
-      "text": "刚刚 · 108 项 · 29076ms",
+      "text": "刚刚 · 113 项 · 24084ms",
       "style": {
         "size": "caption",
         "color": "gray"
