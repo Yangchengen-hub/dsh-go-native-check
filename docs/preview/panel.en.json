@@ -67,7 +67,7 @@
     },
     {
       "type": "text",
-      "text": "Root: TEMP + PERM (both)",
+      "text": "Root: TEMP + PERM · SukiSU · 临时提权 + 隐藏框架 (both)",
       "style": {
         "size": "caption",
         "weight": "semibold",
@@ -125,7 +125,7 @@
         },
         {
           "title": "L2 提权分区",
-          "badge": "3/22",
+          "badge": "3/23",
           "rows": [
             [
               "fail",
@@ -143,11 +143,11 @@
         },
         {
           "title": "L3 刷机工具",
-          "badge": "2/29",
+          "badge": "3/31",
           "rows": [
             [
               "fail",
-              "2"
+              "3"
             ],
             [
               "skip",
@@ -184,7 +184,7 @@
     },
     {
       "type": "text",
-      "text": "9 hits",
+      "text": "10 hits",
       "style": {
         "size": "subtitle",
         "weight": "semibold"
@@ -200,7 +200,7 @@
           "weight": "semibold"
         },
         {
-          "text": " · high 0",
+          "text": " · high 1",
           "color": "orange",
           "weight": "medium"
         },
@@ -260,6 +260,13 @@
         {
           "title": "L3-21 月虹 / zn- 系隐藏框架",
           "subtitle": "进程：stellar_server, stellar_daemon · 包：roro.stellar.manager, roro.stellar.yuehong",
+          "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3-31 native bridge 注入",
+          "subtitle": "native bridge=0 · exec=",
           "trailing": "L3",
           "tone": "bad",
           "icon": "warning"
@@ -377,7 +384,7 @@
     },
     {
       "type": "text",
-      "text": "刚刚 · 105 项 · 14312ms",
+      "text": "刚刚 · 108 项 · 29076ms",
       "style": {
         "size": "caption",
         "color": "gray"

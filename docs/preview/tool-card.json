@@ -1,7 +1,7 @@
 {
   "v": 2,
   "type": "stack",
-  "title": "已刷机 · 9/105 · HONOR NLA-AL00",
+  "title": "已刷机 · 10/108 · HONOR NLA-AL00",
   "accent": "red",
   "style": {
     "card": "surface",
@@ -67,7 +67,7 @@
     },
     {
       "type": "text",
-      "text": "root 形态: 临时 + 永久",
+      "text": "root 形态: 临时 + 永久 · SukiSU · 临时提权 + 隐藏框架",
       "style": {
         "size": "caption",
         "weight": "semibold",
@@ -97,13 +97,13 @@
         },
         {
           "title": "L2 提权与分区完整性",
-          "trailing": "3/22 · 未定 4",
+          "trailing": "3/23 · 未定 4",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L3 刷机工具与模块",
-          "trailing": "2/29 · 未定 3",
+          "trailing": "3/31 · 未定 3",
           "tone": "bad",
           "icon": "warning"
         },
@@ -120,7 +120,7 @@
     },
     {
       "type": "text",
-      "text": "命中 9 项",
+      "text": "命中 10 项",
       "style": {
         "size": "caption",
         "weight": "semibold",
@@ -155,7 +155,7 @@
     },
     {
       "type": "text",
-      "text": "另有 6 项，打开面板看全表",
+      "text": "另有 7 项，打开面板看全表",
       "style": {
         "size": "caption",
         "color": "gray"
@@ -163,7 +163,7 @@
     },
     {
       "type": "text",
-      "text": "共 105 项 · 命中 9 · 未判定 13",
+      "text": "共 108 项 · 命中 10 · 未判定 13",
       "style": {
         "size": "caption",
         "color": "gray"

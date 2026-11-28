@@ -89,8 +89,8 @@ test('splitBlocks 不被内容里的 % 打乱', () => {
   assert.equal(b.get('SETTINGS').split('---').length, 4)
 })
 
-test('检查表完整性：105 项、id 唯一、每项有 why/how/severity', () => {
-  assert.equal(CHECKS.length, 105)
+test('检查表完整性：108 项、id 唯一、每项有 why/how/severity', () => {
+  assert.equal(CHECKS.length, 108)
   const ids = new Set()
   for (const c of CHECKS) {
     assert.ok(!ids.has(c.id), `重复 id ${c.id}`)
@@ -102,8 +102,8 @@ test('检查表完整性：105 项、id 唯一、每项有 why/how/severity', ()
   }
   // 分层数量
   assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 29)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 22)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 29)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 23)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 31)
   assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 25)
 })
 
@@ -176,7 +176,7 @@ test('selectChecks 支持层、通配与逗号', () => {
   assert.equal(selectChecks('L1').length, 29)
   assert.equal(selectChecks('L1-*').length, 29)
   assert.equal(selectChecks('L1-02,L3-03').length, 2)
-  assert.equal(selectChecks('').length, 105)
+  assert.equal(selectChecks('').length, 108)
 })
 
 test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误报', () => {
@@ -337,4 +337,44 @@ test('临时 root：tmpfs 覆盖系统与 ptrace 都要抓', () => {
   assert.equal(st('L2-20'), 'fail')
   assert.equal(st('L2-22'), 'fail')
   assert.equal(st('L3-29'), 'fail')
+})
+
+test('方案识别：族名 + 置信度（多维度才算确证）', async () => {
+  const { identifyFamilies, rootProfile } = await import('../lib/family.mjs')
+  const mk = (extra) => captureFacts(splitBlocks(blocksOf(extra)))
+  // KernelSU：内核模块 + 管理器包 → 两维度 → 确证
+  const ksu = mk({ MODULES: 'kernelsu 1 2 - Live', MODDIRS: 'kernelsu', PKGS: 'package:me.weishu.kernelsu' })
+  const f1 = identifyFamilies(ksu)
+  const k = f1.find((x) => x.id === 'kernelsu')
+  assert.ok(k, '应识别出 kernelsu')
+  assert.equal(k.confidence, 'confirmed')
+  // SukiSU：只有包 → 强证据
+  const suki = identifyFamilies(mk({ PKGS: 'package:com.sukisu.ultra' }))
+  assert.equal(suki.find((x) => x.id === 'sukisu').confidence, 'strong')
+  // Magisk：/data/adb + 授权库 → 确证
+  const mag = identifyFamilies(mk({ ADBDIRS: '/data/adb/magisk', MAGISKDB: 'magisk.db' }))
+  assert.equal(mag.find((x) => x.id === 'magisk').confidence, 'confirmed')
+  // 临时：易失 su + tmp .ko → 确证，kind=temporary
+  const tmp = identifyFamilies(mk({ SUHIDE: 'x\n---\n/data/local/tmp/magic/pc98260-su', TMPKO: '/data/local/tmp/a/k.ko' }))
+  const ex = tmp.find((x) => x.id === 'exploit')
+  assert.equal(ex.kind, 'temporary')
+  assert.equal(ex.confidence, 'confirmed')
+  // 只有隐藏框架不能说「有 root」
+  const hid = mk({ ZNFRAME: ' 1 1 root  zn-daemon\n---\n' })
+  const prof = rootProfile(hid, { type: 'NONE', temporary: [], permanent: [] })
+  assert.equal(prof.type, 'NONE')
+  assert.ok(prof.auxiliary.length === 1)
+})
+
+test('新增三项：overlay 改系统 / 日志提权 / native bridge', () => {
+  const r = evaluate(captureFacts(splitBlocks(blocksOf({
+    OVERLAY: '1234 100 /system ext4 rw - overlay overlay rw,upperdir=/data/adb/modules/x,lowerdir=/system',
+    BINDMOUNT: '/data/local/tmp/foo on /system/bin type none (rw,bind)',
+    LOGSU: '11-28 13:09:01.123  1000  2000 I su      : granted root to 10234',
+    PROPS: '[ro.dalvik.vm.native.bridge]: [libhook.so]\n[ro.enable.native.bridge.exec]: [1]',
+  }))))
+  const st = (id) => r.items.find((i) => i.id === id).state
+  assert.equal(st('L2-23'), 'fail')
+  assert.equal(st('L3-30'), 'fail')
+  assert.equal(st('L3-31'), 'fail')
 })
