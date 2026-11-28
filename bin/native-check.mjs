@@ -15,12 +15,53 @@ import { scan, CHECKS } from '../lib/scan.js'
 import { verifyMarkdown, verifyCode, writeManifest } from '../lib/integrity.mjs'
 import { fetchStatus, loadStatusFile, STATUS_URL } from '../lib/attest.mjs'
 import { toIntake, writeIntake } from '../lib/intake.mjs'
+import { checkLatest, applyUpdate, rollback, listBackups, currentVersion } from '../lib/update.mjs'
 
 const argv = process.argv.slice(2)
 const flag = (name) => argv.includes(name)
 const value = (name) => {
   const i = argv.indexOf(name)
   return i >= 0 ? argv[i + 1] : undefined
+}
+
+if (flag('--check-update')) {
+  const r = await checkLatest({ force: true })
+  if (!r.ok) {
+    process.stdout.write(`✖ 查不到更新：${r.reason}（当前 v${r.current}）\n`)
+    process.exit(1)
+  }
+  process.stdout.write(`当前 v${r.current} · 最新 v${r.latest} · ${r.updateAvailable ? '有新版本' : '已是最新'}\n`)
+  if (r.url) process.stdout.write(`  ${r.url}\n`)
+  process.exit(0)
+}
+
+if (flag('--update')) {
+  const r = await applyUpdate()
+  if (!r.ok) {
+    process.stdout.write(`✖ ${r.reason}\n`)
+    process.exit(1)
+  }
+  process.stdout.write(`✔ 已更新 v${r.from} → v${r.to}（${r.files} 项文件）\n`)
+  process.stdout.write(`  备份：${r.backup}\n`)
+  process.stdout.write(`  下一步：重启 dsh-go 引擎，运行中的模块才会加载新代码\n`)
+  process.exit(0)
+}
+
+if (flag('--rollback')) {
+  const want = value('--rollback')
+  const list = listBackups()
+  if (!list.length) {
+    process.stdout.write(`✖ 没有备份可回滚\n`)
+    process.exit(1)
+  }
+  const target = want && want !== 'true' ? want : list[0]
+  const r = rollback(target.includes('/') ? target : `backups/${target}`)
+  if (!r.ok) {
+    process.stdout.write(`✖ 回滚失败：${r.reason}\n`)
+    process.exit(1)
+  }
+  process.stdout.write(`✔ 已回滚到 ${target}（重启引擎生效）\n`)
+  process.exit(0)
 }
 
 if (flag('--attest') || value('--attest-file')) {
