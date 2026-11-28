@@ -46,7 +46,7 @@
             },
             {
               "type": "text",
-              "text": "HONOR NLA-AL00",
+              "text": "示例设备 A1B-200",
               "style": {
                 "size": "caption",
                 "color": "gray",
@@ -98,7 +98,7 @@
       "items": [
         {
           "title": "L1 引导链",
-          "badge": "1/26",
+          "badge": "1/24",
           "rows": [
             [
               "fail",
@@ -134,15 +134,15 @@
         },
         {
           "title": "L3 刷机工具",
-          "badge": "2/26",
+          "badge": "1/20",
           "rows": [
             [
               "fail",
-              "2"
+              "1"
             ],
             [
               "skip",
-              "3"
+              "2"
             ],
             [
               "weight",
@@ -152,7 +152,7 @@
         },
         {
           "title": "L4 环境一致",
-          "badge": "1/23",
+          "badge": "1/20",
           "rows": [
             [
               "fail",
@@ -160,7 +160,7 @@
             ],
             [
               "skip",
-              "2"
+              "1"
             ],
             [
               "weight",
@@ -175,7 +175,7 @@
     },
     {
       "type": "text",
-      "text": "5 hits",
+      "text": "4 hits",
       "style": {
         "size": "subtitle",
         "weight": "semibold"
@@ -186,7 +186,7 @@
       "text": "",
       "spans": [
         {
-          "text": "crit 4",
+          "text": "crit 3",
           "color": "red",
           "weight": "semibold"
         },
@@ -222,21 +222,14 @@
         },
         {
           "title": "L2-11 /data/local/tmp 的内核模块",
-          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp/magic/g26…",
+          "subtitle": "/data/local/tmp/loader/mod-XXXX.ko 等 10 个",
           "trailing": "L2",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L3-05 root 管理器已安装",
-          "subtitle": "com.sukisu.nova",
-          "trailing": "L3",
-          "tone": "bad",
-          "icon": "warning"
-        },
-        {
-          "title": "L3-21 月虹 / zn- 系隐藏框架",
-          "subtitle": "进程：zn-daemon, zn-nsdaemon-zygote, zn-zygisk-companion64 YHGames · 包：roro.stella…",
+          "subtitle": "com.example.rootmgr",
           "trailing": "L3",
           "tone": "bad",
           "icon": "warning"
@@ -255,81 +248,7 @@
     },
     {
       "type": "text",
-      "text": "13 skipped",
-      "style": {
-        "size": "subtitle",
-        "weight": "semibold",
-        "color": "gray"
-      }
-    },
-    {
-      "type": "list",
-      "items": [
-        {
-          "title": "L1-16 内核符号表可见性",
-          "subtitle": "kallsyms 读不到（kptr_restrict 生效，属正常加固）",
-          "tone": "muted"
-        },
-        {
-          "title": "L1-19 kernel cmdline 注入参数",
-          "subtitle": "/proc/cmdline 不可读（高版本默认限制）",
-          "tone": "muted"
-        },
-        {
-          "title": "L1-22 system-as-root / system_other",
-          "subtitle": "属性缺失",
-          "tone": "muted"
-        },
-        {
-          "title": "L1-23 recovery 二进制与服务",
-          "subtitle": "recovery 路径不可读（3 处 Permission denied），无法判定",
-          "tone": "muted"
-        },
-        {
-          "title": "L2-04 刷机框架目录",
-          "subtitle": "/data/adb 不可读，无法枚举",
-          "tone": "muted"
-        },
-        {
-          "title": "L2-05 root 授权数据库",
-          "subtitle": "不存在或不可读",
-          "tone": "muted"
-        },
-        {
-          "title": "L2-15 刷机残留（recovery / TWRP）",
-          "subtitle": "刷机目录不可读（3 处 Permission denied），无法判定",
-          "tone": "muted"
-        },
-        {
-          "title": "L2-16 OTA / 更新引擎痕迹",
-          "subtitle": "OTA 目录不可读（5 处 Permission denied），无法判定",
-          "tone": "muted"
-        },
-        {
-          "title": "L3-10 Zygisk / Riru 模块目录",
-          "subtitle": "/data/adb 不可读，无法枚举",
-          "tone": "muted"
-        },
-        {
-          "title": "L3-11 Magisk / KSU 模块清单",
-          "subtitle": "/data/adb 不可读",
-          "tone": "muted"
-        },
-        {
-          "title": "L3-23 系统进程可执行文件异常",
-          "subtitle": "系统进程 exe 读不到（shell 权限限制）",
-          "tone": "muted"
-        },
-        {
-          "title": "L4-20 双采样一致性",
-          "subtitle": "未开启双采样（加 --paranoid 再跑一次可判定）",
-          "tone": "muted"
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "text": "+1",
+      "text": "刚刚 · 80 项 · 6288ms · paranoid",
       "style": {
         "size": "caption",
         "color": "gray"
@@ -340,7 +259,24 @@
     },
     {
       "type": "text",
-      "text": "刚刚 · 91 项 · 23531ms",
+      "text": "Thanks for using Flash Environment Check by Jifeng Studio",
+      "style": {
+        "size": "caption",
+        "weight": "medium",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "QQ 1083612300 · TG @TELGRAMES",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "© 2026 极风工作室（Jifeng Studio）· MIT License",
       "style": {
         "size": "caption",
         "color": "gray"

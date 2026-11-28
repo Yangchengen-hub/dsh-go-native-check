@@ -1,5 +1,7 @@
 # dsh-go-native-check
 
+> **状态：开发中（WIP）** —— 仓库暂为私有，功能未收尾，完成后才会公开。当前版本只作内部验证，不建议直接分发。
+
 **刷机环境检测**：以最严苛的口径判断一台 Android 设备是否处于「已解锁 / 已刷机 / 已改机」状态。
 
 91 项分层检查，逐条给 `pass / fail / skip` + 原始证据 + 处置。只读采集，不写设备、不联网。
@@ -52,14 +54,14 @@ npm（发布后）：`dsh plugin --profile web add dsh-go-native-check`
 ```text
 # 刷机环境检测 · 已刷机（风险分 100/100）
 
-- 设备：HONOR NLA-AL00 · Android 15 (SDK 35) · 补丁 2026-08-01
+- 设备：示例设备 A1B-200 · Android 15 (SDK 35) · 补丁 2026-08-01
 - 引导：verifiedboot=green · flash_locked=1 · verity=enforcing · SELinux=Enforcing
 - 采样：91 项检查（命中 5 · 通过 73 · 未判定 13）
 
 L1 ✖ L1-02  /proc/modules 含 kernelsu
 L2 ✖ L2-11  /data/local/tmp 下 10 个 .ko（kernelsu-honor.ko 等）
-L3 ✖ L3-05  com.sukisu.nova 已安装
-L3 ✖ L3-21  月虹 / zn- 系隐藏框架（zn-daemon、roro.stellar.yuehong）
+L3 ✖ L3-05  com.example.rootmgr 已安装
+L3 ✖ L3-21  月虹 / zn- 系隐藏框架（zn-daemon、com.example.hiddenmod）
 L4 ✖ L4-02  开发者选项开着
 ```
 
@@ -119,7 +121,7 @@ npm run preview      # 渲染 docs/preview/*.png（真机数据用 node tools/pr
 - 「按刷机链路分层」：链路六步 → 每步留下什么痕迹 → 对应哪条检查
 - 91 项逐条展开：为什么这条能证明刷过 / 怎么查（到 `%%TAG%%`）/ 别误判 / 性质
 - 「判读」：`skip` 的三种成因分别怎么说
-- 「误报清单」12 条：OEM 模块、整机与分区 fingerprint 不同号、`ro.build.product=NLAL` 与 device `HNNLA-M3` 不同、`/debug_ramdisk`、`build.host=cn-bj-tx-*`…
+- 「误报清单」12 条：OEM 模块、整机与分区 fingerprint 不同号、`ro.build.product=NLAL` 与 device `HW-A1B` 不同、`/debug_ramdisk`、`build.host=cn-bj-tx-*`…
 - 「处置路线」：按目标选做法（只想不被当刷机 / 清 root / 清残留 / 回未解锁 / 改机属性无法修回 / 验机）
 - 附录：刷机链路对照、引导链属性字典、分区与指纹规则、刷机痕迹路径、包名黑名单、端口/进程、内核模块名单
 
@@ -186,6 +188,33 @@ install.sh                     一键安装
 2. 需要新数据就在 `lib/capture.mjs` 的 `TAGS` 加命令，并在 `lib/parse.mjs` 的 `captureFacts` 补字段。
 3. `npm test`、`node tools/gen-skill.mjs`、`node tools/gen-skill.mjs --check`。
 
+
+## 联系与支持
+
+**极风工作室（Jifeng Studio）**
+
+| 渠道 | 地址 |
+|---|---|
+| QQ 群 | `1083612300` · 极风的聊天室 |
+| Telegram | `@TELGRAMES` |
+| 微信 | 赞赏码见下（自愿打赏，不影响任何功能） |
+
+<table>
+<tr>
+<td align="center"><b>QQ 群</b><br><img src="docs/contact/qq-group.jpg" width="260" alt="QQ 群 1083612300"></td>
+<td align="center"><b>Telegram</b><br><img src="docs/contact/telegram.jpg" width="260" alt="@TELGRAMES"></td>
+<td align="center"><b>微信赞赏码</b><br><img src="docs/contact/wechat-pay.jpg" width="260" alt="微信赞赏"></td>
+</tr>
+</table>
+
+问题反馈优先走 QQ 群或 Telegram；提 issue 时附上 `node bin/native-check.mjs --json` 的输出（已包含版本与设备摘要，**请自行删掉型号与序列号**）。
+
+## 版权
+
+© 2026 **极风工作室（Jifeng Studio）** · MIT License
+
+使用本工具生成的检测报告归你所有，可自由分发和二次修改；转载代码请保留版权声明。
+
 ## 卸载
 
 ```sh
@@ -198,3 +227,7 @@ rm -rf ~/.dsh/dsh-go/plugins/dsh-go-native-check ~/.dsh/skills/native-check
 仓库已发布：<https://github.com/Yangchengen-hub/dsh-go-native-check>。Fork 后要改 `install.sh` 的 `DSH_NATIVE_CHECK_REPO` 与 `package.json` 的 `repository/homepage/bugs`，再 `git tag vX.Y.Z && npm publish`（`private: false`，`files` 已列好）。
 
 MIT.
+
+---
+
+© 2026 极风工作室（Jifeng Studio）· MIT

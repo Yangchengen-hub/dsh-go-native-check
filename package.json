@@ -2,7 +2,7 @@
   "name": "dsh-go-native-check",
   "version": "0.1.1",
   "private": false,
-  "description": "刷机环境检测：以最严苛口径判断这台 Android 设备是否已解锁 / 已刷机 / 已改机。80 项分层检查（引导链与系统镜像 24、提权与分区完整性 16、刷机工具与模块 20、环境一致性 20），逐条给证据与处置；支持双采样比对。只读采集，不改系统、不写 /data、不联网。",
+  "description": "[WIP] 刷机环境检测（91 项）：判断 Android 设备是否已解锁/已刷机/已改机。极风工作室出品，dsh-go 原生胶囊与面板卡 + flash_check 工具 + 技能书。只读采集。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -20,7 +20,10 @@
     }
   },
   "license": "MIT",
-  "author": "Yangchengen-hub",
+  "author": {
+    "name": "极风工作室 (Jifeng Studio)",
+    "url": "https://github.com/Yangchengen-hub"
+  },
   "keywords": [
     "dsh-go",
     "android",
@@ -28,19 +31,22 @@
     "rom",
     "bootloader",
     "integrity",
-    "dsh-skill"
+    "skill",
+    "plugin",
+    "极风工作室"
   ],
   "files": [
-    "install.sh",
-    "lib",
+    "LICENSE",
+    "README.md",
     "bin",
-    "skills",
-    "tools",
-    "prompts",
     "cordis.patch.yml",
     "docs",
-    "README.md",
-    "LICENSE"
+    "docs/contact",
+    "install.sh",
+    "lib",
+    "prompts",
+    "skills",
+    "tools"
   ],
   "engines": {
     "dsh": ">=0.2.1-rc.2 <0.3.0-0",
@@ -93,5 +99,11 @@
   "homepage": "https://github.com/Yangchengen-hub/dsh-go-native-check#readme",
   "bugs": {
     "url": "https://github.com/Yangchengen-hub/dsh-go-native-check/issues"
-  }
+  },
+  "contributors": [
+    {
+      "name": "极风工作室",
+      "url": "https://t.me/TELGRAMES"
+    }
+  ]
 }

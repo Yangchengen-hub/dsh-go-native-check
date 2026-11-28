@@ -46,7 +46,7 @@
             },
             {
               "type": "text",
-              "text": "HONOR NLA-AL00",
+              "text": "示例设备 A1B-200",
               "style": {
                 "size": "caption",
                 "color": "gray",
@@ -181,6 +181,34 @@
     {
       "type": "text",
       "text": "刚刚 · 80 项 · 6120ms · 双采样一致",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "感谢使用极风工作室「刷机环境检测」",
+      "style": {
+        "size": "caption",
+        "weight": "medium",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "QQ 群 1083612300 · Telegram @TELGRAMES",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "© 2026 极风工作室（Jifeng Studio）· MIT License",
       "style": {
         "size": "caption",
         "color": "gray"

@@ -14,7 +14,7 @@ const DIRTY = blocksOf({
   ID: 'uid=2000(shell) gid=2000(shell)',
   PROPS: [
     '[ro.product.brand]: [HONOR]',
-    '[ro.product.model]: [NLA-AL00]',
+    '[ro.product.model]: [A1B-200]',
     '[ro.boot.verifiedbootstate]: [orange]',
     '[ro.boot.flash.locked]: [0]',
     '[ro.boot.veritymode]: [disabled]',
@@ -44,26 +44,26 @@ const DIRTY = blocksOf({
   SS: 'LISTEN 0 0 127.0.0.1:27042 0.0.0.0:*',
   SETTINGS: '1\n---\n1\n---\n10.0.0.1:8888\n---\n0',
   PARTFP: [
-    '[ro.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/HONORNLA-AL10S/9DLDLD236C00E11:user/release-keys]',
-    '[ro.system.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/AP3A.240905.015.A2/eng.root.00000000.000000:user/test-keys]',
-    '[ro.vendor.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/TQ3A.230901.001/12345:user/test-keys]',
-    '[ro.product.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/AP3A.240905.015.A2/eng.root.00000000.000000:user/test-keys]',
+    '[ro.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/HONORA1B-200/9ABCD1234C00D11:user/release-keys]',
+    '[ro.system.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/AP3A.240905.015.A2/eng.root.00000000.000000:user/test-keys]',
+    '[ro.vendor.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/TQ3A.230901.001/12345:user/test-keys]',
+    '[ro.product.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/AP3A.240905.015.A2/eng.root.00000000.000000:user/test-keys]',
   ].join('\n'),
   BUILDMETA: [
     '[ro.build.type]: [userdebug]',
     '[ro.build.user]: [zhangsan]',
     '[ro.build.host]: [zhangsan-pc]',
-    '[ro.build.id]: [HONORNLA-AL10S]',
+    '[ro.build.id]: [HONORA1B-200]',
     '[ro.build.version.incremental]: [eng.root.20260101]',
     '[ro.build.date.utc]: [1767225600]',
   ].join('\n'),
   PRODID: [
     '[ro.product.model]: [SM-G998B]',
     '[ro.product.device]: [hnnla-m3]',
-    '[ro.product.name]: [NLA-AL00]',
+    '[ro.product.name]: [A1B-200]',
     '[ro.product.brand]: [samsung]',
     '[ro.product.manufacturer]: [HONOR]',
-    '[ro.build.product]: [NLAL]',
+    '[ro.build.product]: [A1B]',
   ].join('\n'),
   SLOT: '[ro.boot.slot_suffix]: [_b]',
   TREBLE: '[ro.treble.enabled]: [true]\n---\n/system_ext\n/product',
@@ -133,7 +133,7 @@ test('干净设备判 PASS，且不把 OEM 模块当命中', () => {
     ID: 'uid=2000(shell) gid=2000(shell)',
     PROPS: [
       '[ro.product.brand]: [HONOR]',
-      '[ro.product.model]: [NLA-AL00]',
+      '[ro.product.model]: [A1B-200]',
       '[ro.boot.verifiedbootstate]: [green]',
       '[ro.boot.flash.locked]: [1]',
       '[ro.boot.veritymode]: [enforcing]',
@@ -184,11 +184,11 @@ test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误�
     ID: 'uid=2000(shell)',
     PROPS: '[ro.boot.verifiedbootstate]: [green]\n[ro.boot.flash.locked]: [1]\n[ro.build.tags]: [release-keys]\n[ro.build.type]: [user]\n[ro.secure]: [1]',
     PARTFP: [
-      '[ro.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/HONORNLA-AL10S/9DLDLD236C00E11:user/release-keys]',
-      `[ro.system.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/${sys}/inc1:user/release-keys]`,
-      `[ro.product.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/${sys}/inc1:user/release-keys]`,
-      `[ro.odm.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/HONORNLA-AL10S/9DLDLD236C00E11:user/release-keys]`,
-      `[ro.vendor.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/${ven}/inc9:user/release-keys]`,
+      '[ro.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/HONORA1B-200/9ABCD1234C00D11:user/release-keys]',
+      `[ro.system.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/${sys}/inc1:user/release-keys]`,
+      `[ro.product.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/${sys}/inc1:user/release-keys]`,
+      `[ro.odm.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/HONORA1B-200/9ABCD1234C00D11:user/release-keys]`,
+      `[ro.vendor.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/${ven}/inc9:user/release-keys]`,
     ].join('\n'),
   })
   // system/product 同批 + odm 用 OEM 号 + vendor 独立号 → 应通过（这是 OEM 常态）
@@ -196,8 +196,8 @@ test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误�
   assert.equal(ok.items.find((i) => i.id === 'L1-21').state, 'pass')
   // system 与 product 不同批 → 命中（只换过其中一个）
   const bad = evaluate(captureFacts(splitBlocks(fp('AP3A.240905.015.A2', 'AP3A.240905.015.A2').replace(
-    '[ro.product.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/AP3A.240905.015.A2/inc1:user/release-keys]',
-    '[ro.product.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/XX9Z.999999.001/inc2:user/release-keys]',
+    '[ro.product.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/AP3A.240905.015.A2/inc1:user/release-keys]',
+    '[ro.product.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/XX9Z.999999.001/inc2:user/release-keys]',
   ))))
   assert.equal(bad.items.find((i) => i.id === 'L1-21').state, 'fail')
 })
@@ -207,15 +207,15 @@ test('刷机环境：机型一致性不把 OEM 产品名短写当改机', () => 
     ID: 'uid=2000(shell)',
     PRODID: [
       `[ro.product.model]: [${model}]`,
-      '[ro.product.device]: [HNNLA-M3]',
-      '[ro.product.name]: [NLA-AL00]',
+      '[ro.product.device]: [HW-A1B]',
+      '[ro.product.name]: [A1B-200]',
       '[ro.product.brand]: [' + brand + ']',
       '[ro.product.manufacturer]: [' + manu + ']',
-      '[ro.build.product]: [NLAL]',
+      '[ro.build.product]: [A1B]',
     ].join('\n'),
-    PARTFP: '[ro.build.fingerprint]: [HONOR/NLA-AL00/HNNLA-M3:15/HONORNLA-AL10S/9DLDLD236C00E11:user/release-keys]',
+    PARTFP: '[ro.build.fingerprint]: [HONOR/A1B-200/HW-A1B:15/HONORA1B-200/9ABCD1234C00D11:user/release-keys]',
   })
-  const stock = evaluate(captureFacts(splitBlocks(mk('NLA-AL00', 'HONOR', 'HONOR'))))
+  const stock = evaluate(captureFacts(splitBlocks(mk('A1B-200', 'HONOR', 'HONOR'))))
   assert.equal(stock.items.find((i) => i.id === 'L4-13').state, 'pass')
   // model 被改成三星，但 device/name 还是荣耀 → 改机
   const spoofed = evaluate(captureFacts(splitBlocks(mk('SM-G998B', 'samsung', 'samsung'))))
@@ -226,7 +226,7 @@ test('刷机环境：双采样不一致即命中 L4-20', () => {
   const base = { props: { 'ro.boot.verifiedbootstate': 'green' }, modules: [], procs: [], ports: [], packages: [], partfp: {}, buildmeta: {}, prodid: {}, slot: {}, treble: {}, vbmeta: { props: {}, partitions: [] }, recovery: [], recoveryDenied: 0, otaTrace: [], otaDenied: 0, su: { granted: false, binaries: [], dataAdb: false }, selinux: 'Enforcing', syspart: { mounts: [], dirs: [] }, initSvc: [], selctx: {}, maps: '', suspectSo: [], adbDirs: [], zygiskDirs: [], tmpJunk: [], tmpKo: [], moddirs: [], mounts: '', mountinfo: { overlayCount: 0, lines: [] }, initrc: { list: [], hits: [] }, kallsyms: { head: '', kernelSyms: 0 }, avb: {}, settings: {}, net: { interfaces: [], routes: [] }, sensors: { dirs: [], hwCount: 0 }, display: {}, battery: '', cpuinfo: '', meminfo: '', kernel: '', cmdline: '', id: '', uptime: '', sbin: '', toolbox: '', magiskdb: '', missing: [] }
   const noParanoid = evaluate(base)
   assert.equal(noParanoid.items.find((i) => i.id === 'L4-20').state, 'skip')
-  const withDiff = evaluate({ ...base, paranoid: { diffs: ['ro.product.model: NLA-AL00 → SM-G998B'] } })
+  const withDiff = evaluate({ ...base, paranoid: { diffs: ['ro.product.model: A1B-200 → SM-G998B'] } })
   assert.equal(withDiff.items.find((i) => i.id === 'L4-20').state, 'fail')
   const clean = evaluate({ ...base, paranoid: { diffs: [] } })
   assert.equal(clean.items.find((i) => i.id === 'L4-20').state, 'pass')

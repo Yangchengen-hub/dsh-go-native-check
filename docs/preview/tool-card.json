@@ -1,7 +1,7 @@
 {
   "v": 2,
   "type": "stack",
-  "title": "已刷机 · 5/91 · HONOR NLA-AL00",
+  "title": "已刷机 · 4/80 · 示例设备 A1B-200",
   "accent": "red",
   "style": {
     "card": "surface",
@@ -46,7 +46,7 @@
             },
             {
               "type": "text",
-              "text": "HONOR NLA-AL00",
+              "text": "示例设备 A1B-200",
               "style": {
                 "size": "caption",
                 "color": "gray",
@@ -82,7 +82,7 @@
       "items": [
         {
           "title": "L1 引导链与系统镜像",
-          "trailing": "1/26 · 未定 4",
+          "trailing": "1/24 · 未定 4",
           "tone": "bad",
           "icon": "warning"
         },
@@ -94,13 +94,13 @@
         },
         {
           "title": "L3 刷机工具与模块",
-          "trailing": "2/26 · 未定 3",
+          "trailing": "1/20 · 未定 2",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L4 环境一致性",
-          "trailing": "1/23 · 未定 2",
+          "trailing": "1/20 · 未定 1",
           "tone": "bad",
           "icon": "warning"
         }
@@ -111,7 +111,7 @@
     },
     {
       "type": "text",
-      "text": "命中 5 项",
+      "text": "命中 4 项",
       "style": {
         "size": "caption",
         "weight": "semibold",
@@ -130,14 +130,14 @@
         },
         {
           "title": "L2-11 /data/local/tmp 的内核模块",
-          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp…",
+          "subtitle": "/data/local/tmp/loader/mod-XXXX.ko 等 10 个",
           "trailing": "L2",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L3-05 root 管理器已安装",
-          "subtitle": "com.sukisu.nova",
+          "subtitle": "com.example.rootmgr",
           "trailing": "L3",
           "tone": "bad",
           "icon": "warning"
@@ -146,7 +146,7 @@
     },
     {
       "type": "text",
-      "text": "另有 2 项，打开面板看全表",
+      "text": "另有 1 项，打开面板看全表",
       "style": {
         "size": "caption",
         "color": "gray"
@@ -154,7 +154,35 @@
     },
     {
       "type": "text",
-      "text": "共 91 项 · 命中 5 · 未判定 13",
+      "text": "共 80 项 · 命中 4 · 未判定 11 · 双采样",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "感谢使用极风工作室「刷机环境检测」",
+      "style": {
+        "size": "caption",
+        "weight": "medium",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "QQ 群 1083612300 · Telegram @TELGRAMES",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "text",
+      "text": "© 2026 极风工作室（Jifeng Studio）· MIT License",
       "style": {
         "size": "caption",
         "color": "gray"
