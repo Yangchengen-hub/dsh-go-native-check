@@ -1,0 +1,21 @@
+{
+  "tool": "dsh-go-native-check",
+  "schema": 1,
+  "generatedAt": "2026-11-28T06:39:02.980Z",
+  "files": {
+    "lib/about.mjs": "e420b15ee41b961a74321c3dfd5449aca77313864ef0ceb5ca4fa5ca0e976393",
+    "lib/capture.mjs": "916ec968d608ac719df3cebe6ba796bdcf3f05e76078a9b63271ed7e7ca01729",
+    "lib/card.js": "b6ccd9df6fb9bbd4b5ca54c01c967d5bbb1dc3c7c60f572a8259afbcd93f2eb4",
+    "lib/checks.mjs": "d2f07faac480c7eff98ea4785d44bc680b3e348d3baea8afd7b0790f0b08d7c3",
+    "lib/crosscheck.mjs": "d1ad20f2c18a9d484f5c8c1b0060b3f87fc73286ab4a72a89ff896d26fb8b523",
+    "lib/index.js": "c4a5b0b3063eae933137932bd84909c497c75496fa682d101b407a6285c85ae7",
+    "lib/integrity.mjs": "c582f9c2d964bb144402f058e1d0b5f78176e254d30eec7088e78c7e25ca0548",
+    "lib/judge.mjs": "4ea0ec5bed96741393b1a0355c894076627d77cec033a97061a34efd028c2f86",
+    "lib/parse.mjs": "627921301dc2354e967feacf129b54931c4a4d168961d3a058d8feacab7504b0",
+    "lib/scan.js": "08e119782ce5a53483e1fe059bb8b67744ed6542b2ea35f63a141e6b2abee497",
+    "lib/tool.js": "80243fb9d8a92d223847540f3a75d39c2982d15f440e78c4b6a023240e27463a",
+    "lib/view.js": "07b44c42a7e4bb9a59a017e122782932961104cbe280ce68595836e17170f56f",
+    "skills/native-check/SKILL.md": "01869938d2fa1fd2edc4c725d95b7dfa0e6c20c7a79c38632e7b9cebe01b9d51"
+  },
+  "aggregate": "476367c4d69f7af121801854a7e8893464c243a1528f33c196d6ebac154baca2"
+}
