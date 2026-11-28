@@ -1,7 +1,7 @@
 {
   "tool": "dsh-go-native-check",
   "schema": 1,
-  "generatedAt": "2026-11-28T07:31:03.637Z",
+  "generatedAt": "2026-11-28T08:24:53.147Z",
   "files": {
     "lib/about.mjs": "e420b15ee41b961a74321c3dfd5449aca77313864ef0ceb5ca4fa5ca0e976393",
     "lib/attest.mjs": "74aa87c832a853ca2e04df22e3965fd89e5978f7e031d6148f9d5e5ca7c23ff6",
