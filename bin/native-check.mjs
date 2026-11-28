@@ -10,13 +10,53 @@
  *   node bin/native-check.mjs --json           # 机器可读
  *   node bin/native-check.mjs --serial 127.0.0.1:4786
  */
+import fs from 'node:fs'
 import { scan, CHECKS } from '../lib/scan.js'
+import { verifyMarkdown, verifyCode, writeManifest } from '../lib/integrity.mjs'
 
 const argv = process.argv.slice(2)
 const flag = (name) => argv.includes(name)
 const value = (name) => {
   const i = argv.indexOf(name)
   return i >= 0 ? argv[i + 1] : undefined
+}
+
+if (flag('--manifest')) {
+  const m = writeManifest()
+  process.stdout.write(`✔ 已生成 integrity.json（${Object.keys(m.files).length} 个文件，聚合 ${m.aggregate.slice(0, 16)}…）\n`)
+  process.exit(0)
+}
+
+if (flag('--selftest')) {
+  const r = verifyCode()
+  if (r.ok) {
+    process.stdout.write(`✔ 代码自检通过（聚合 ${r.nowAggregate.slice(0, 16)}…）\n`)
+    process.exit(0)
+  }
+  process.stdout.write('✖ 代码自检失败\n')
+  if (r.changed?.length) process.stdout.write(`  被改动：${r.changed.join(', ')}\n`)
+  if (r.missing?.length) process.stdout.write(`  已删除：${r.missing.join(', ')}\n`)
+  if (r.added?.length) process.stdout.write(`  新增（清单外）：${r.added.join(', ')}\n`)
+  if (r.reason) process.stdout.write(`  ${r.reason}\n`)
+  process.exit(1)
+}
+
+if (flag('--verify')) {
+  const file = value('--verify')
+  if (!file) {
+    process.stderr.write('✖ --verify 后面要跟报告文件路径\n')
+    process.exit(1)
+  }
+  const r = verifyMarkdown(fs.readFileSync(file, 'utf8'))
+  if (!r.ok) {
+    process.stdout.write(`✖ ${r.reason}\n`)
+    if (r.expected) {
+      process.stdout.write(`  期望 sha256:${r.expected}\n  实际 sha256:${r.actual}\n`)
+    }
+    process.exit(1)
+  }
+  process.stdout.write(`✔ 未被修改（schema=${r.schema}）\n  digest sha256:${r.digest}\n  body   sha256:${r.bodyHash || '-'}\n  ${r.note}\n`)
+  process.exit(0)
 }
 
 if (flag('--list')) {
