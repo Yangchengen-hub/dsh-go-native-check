@@ -13,12 +13,37 @@
 import fs from 'node:fs'
 import { scan, CHECKS } from '../lib/scan.js'
 import { verifyMarkdown, verifyCode, writeManifest } from '../lib/integrity.mjs'
+import { fetchStatus, loadStatusFile, STATUS_URL } from '../lib/attest.mjs'
+import { toIntake, writeIntake } from '../lib/intake.mjs'
 
 const argv = process.argv.slice(2)
 const flag = (name) => argv.includes(name)
 const value = (name) => {
   const i = argv.indexOf(name)
   return i >= 0 ? argv[i + 1] : undefined
+}
+
+if (flag('--attest') || value('--attest-file')) {
+  const file = value('--attest-file')
+  const r = file ? loadStatusFile(file) : await fetchStatus()
+  if (!r.ok) {
+    process.stdout.write(`✖ 吊销清单不可用：${r.source}\n`)
+    process.stdout.write(`  离线用法：--attest-file <status.json>（自己下载后导入）\n`)
+    process.stdout.write(`  默认地址：${STATUS_URL}（部分网络不可达，可用 DSH_ATTEST_URL 指定镜像）\n`)
+    process.exit(1)
+  }
+  // 写进缓存，供检测项 L3-34 使用
+  const fsx = await import('node:fs')
+  const pathx = await import('node:path')
+  const { fileURLToPath } = await import('node:url')
+  const root = pathx.dirname(pathx.dirname(fileURLToPath(import.meta.url)))
+  fsx.mkdirSync(pathx.join(root, 'cache'), { recursive: true })
+  fsx.writeFileSync(
+    pathx.join(root, 'cache', 'attest-status.json'),
+    JSON.stringify({ fetchedAt: new Date().toISOString(), source: r.source, entries: Object.fromEntries(r.entries) }),
+  )
+  process.stdout.write(`✔ 吊销清单已缓存：${r.entries.size} 条（${r.source}）\n  重跑检测即可用 L3-34 比对 keybox 证书。\n`)
+  process.exit(0)
 }
 
 if (flag('--manifest')) {
@@ -79,6 +104,10 @@ try {
       items: r.items.map((i) => ({ id: i.id, layer: i.layer, state: i.state, title: i.title, evidence: i.evidence })),
     }
     process.stdout.write(`${JSON.stringify(slim, null, 2)}\n`)
+  } else if (flag('--intake')) {
+    const dir = value('--intake')
+    const written = writeIntake(r, dir)
+    process.stdout.write(`✔ 验机单已生成：${written}\n`)
   } else {
     process.stdout.write(`${flag('--brief') ? r.brief : r.markdown}\n`)
   }

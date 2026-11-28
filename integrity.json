@@ -1,22 +1,24 @@
 {
   "tool": "dsh-go-native-check",
   "schema": 1,
-  "generatedAt": "2026-11-28T07:20:08.890Z",
+  "generatedAt": "2026-11-28T07:31:03.637Z",
   "files": {
     "lib/about.mjs": "e420b15ee41b961a74321c3dfd5449aca77313864ef0ceb5ca4fa5ca0e976393",
-    "lib/capture.mjs": "0a79d8f74e74a290e53fae6897150ffce7366285e9266efe274619d86b900e8d",
+    "lib/attest.mjs": "74aa87c832a853ca2e04df22e3965fd89e5978f7e031d6148f9d5e5ca7c23ff6",
+    "lib/capture.mjs": "c39109e655678f49c7750427484363f32381e7070496e99b4503a2275d9af5c0",
     "lib/card.js": "b6ccd9df6fb9bbd4b5ca54c01c967d5bbb1dc3c7c60f572a8259afbcd93f2eb4",
-    "lib/checks.mjs": "313bde7542d1849c3c4ddc8aa9cb00729ddcffff9ff13a8c57e2dc06394d3835",
+    "lib/checks.mjs": "6a4aaa90af69ee9fb8f87d7f35613b69908213ec563660c515ddb8788d13595d",
     "lib/crosscheck.mjs": "d1ad20f2c18a9d484f5c8c1b0060b3f87fc73286ab4a72a89ff896d26fb8b523",
     "lib/family.mjs": "a16ab56ab61d632e1a32b41273ecf32b1f45beeb417e0ea6c933661a22bf9f5b",
-    "lib/index.js": "c4a5b0b3063eae933137932bd84909c497c75496fa682d101b407a6285c85ae7",
+    "lib/index.js": "e0a76bbd4c2a84e17dd95a3a611b4f564ebaae250a25b1ed1371acd8428151c9",
+    "lib/intake.mjs": "d8bbbcf93191f52f24cc3659f49b7681b80c34172d606e37a24f3179f4f3beb6",
     "lib/integrity.mjs": "c582f9c2d964bb144402f058e1d0b5f78176e254d30eec7088e78c7e25ca0548",
     "lib/judge.mjs": "4e868217cfd410af443bd46af4a590f420f98b3cc4e585c1d4cdf277a771a6f3",
-    "lib/parse.mjs": "3e8a49a61afea33a4838169cf5e8c67242cf72df4a05ab8708a28544c8e04a2c",
+    "lib/parse.mjs": "d29768c1e3a501d51686127d3ed9a1f5ced2a8abc44d06b4bd97e8372c844197",
     "lib/scan.js": "08e119782ce5a53483e1fe059bb8b67744ed6542b2ea35f63a141e6b2abee497",
     "lib/tool.js": "80243fb9d8a92d223847540f3a75d39c2982d15f440e78c4b6a023240e27463a",
-    "lib/view.js": "59010fd1d5b0ae1bc2261a64979e599fbccff0b8173f49acabf977a704a356d1",
-    "skills/native-check/SKILL.md": "4f5539dacdf756e2eb1bd7efcebe0cdf4efdbd6248702239cdb80136234dafbc"
+    "lib/view.js": "7f6ed0a37fff5b6cb129b46f75bf2c98498c221ae8b636386618803dc850fd6f",
+    "skills/native-check/SKILL.md": "8d77b0c4fa781464440f8ddb2b74276184348338cee0aa36d66f5340eb1abc68"
   },
-  "aggregate": "436a116a73285450bda08a26d390526a54ba591793ed2515cfee489632909400"
+  "aggregate": "0028e9d28d1d8bc1d11b9122aacc4b250069df71c6a711a1151b47bc2bf2638a"
 }

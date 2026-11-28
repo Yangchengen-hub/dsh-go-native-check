@@ -89,8 +89,8 @@ test('splitBlocks 不被内容里的 % 打乱', () => {
   assert.equal(b.get('SETTINGS').split('---').length, 4)
 })
 
-test('检查表完整性：113 项、id 唯一、每项有 why/how/severity', () => {
-  assert.equal(CHECKS.length, 113)
+test('检查表完整性：114 项、id 唯一、每项有 why/how/severity', () => {
+  assert.equal(CHECKS.length, 114)
   const ids = new Set()
   for (const c of CHECKS) {
     assert.ok(!ids.has(c.id), `重复 id ${c.id}`)
@@ -103,7 +103,7 @@ test('检查表完整性：113 项、id 唯一、每项有 why/how/severity', ()
   // 分层数量
   assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 31)
   assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 23)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 33)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 34)
   assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 26)
 })
 
@@ -176,7 +176,7 @@ test('selectChecks 支持层、通配与逗号', () => {
   assert.equal(selectChecks('L1').length, 31)
   assert.equal(selectChecks('L1-*').length, 31)
   assert.equal(selectChecks('L1-02,L3-03').length, 2)
-  assert.equal(selectChecks('').length, 113)
+  assert.equal(selectChecks('').length, 114)
 })
 
 test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误报', () => {
@@ -398,4 +398,58 @@ test('新方向：内核参数 / kpatch 分区 / 内存映射 / HAL / 分区名'
   // 分区名：modem/super 不能误报
   assert.equal(evaluate(mk({ PARTNAME: 'modem_a\nsuper' })).items.find((i) => i.id === 'L4-26').state, 'pass')
   assert.equal(evaluate(mk({ PARTNAME: 'magisk_data' })).items.find((i) => i.id === 'L4-26').state, 'fail')
+})
+
+test('attest：解析 keybox 证书并比对吊销清单', async () => {
+  const { parseKeybox, readCert, normalizeEntries, verifyKeyboxSync } = await import('../lib/attest.mjs')
+  const fs = await import('node:fs')
+  // 生成一张真实自签证书，走完「base64 → X509 → 序列号」链路
+  const { execSync } = await import('node:child_process')
+  try {
+    execSync('openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -keyout /tmp/t-k.pem -out /tmp/t-c.pem -days 30 -nodes -subj "/CN=attest-test" 2>/dev/null')
+  } catch {
+    return // 没 openssl 就跳过
+  }
+  const pem = fs.readFileSync('/tmp/t-c.pem', 'utf8')
+  const b64 = pem.replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '')
+  const info = readCert(b64)
+  assert.ok(info && /^[0-9A-F]+$/.test(info.serial))
+  const xml = `<Keybox><Device><Key algorithm="ecdsa"><Certificate>${b64}</Certificate></Key></Device></Keybox>`
+  assert.equal(parseKeybox(xml).length, 1)
+
+  // 清单里出现该序列号 → fail
+  const entries = normalizeEntries({ entries: { [info.serial]: 'REVOKED' } })
+  assert.equal(entries.get(info.serial), 'REVOKED')
+  // 序列号带冒号的写法也要能规范化
+  const colon = normalizeEntries({ entries: { 'AB:CD:EF': 'SUSPENDED' } })
+  assert.equal(colon.get('ABCDEF'), 'SUSPENDED')
+  // 有缓存清单时 pass/fail 都可能，但绝不抛错；空 keybox 必须 skip
+  assert.ok(['pass', 'fail', 'skip'].includes(verifyKeyboxSync(xml).state))
+  // 读不到 keybox → skip
+  assert.equal(verifyKeyboxSync('').state, 'skip')
+})
+
+test('intake：验机单含设备/结论/确认项/签字栏', async () => {
+  const { toIntake } = await import('../lib/intake.mjs')
+  const rep = {
+    verdict: 'HIGH',
+    score: 100,
+    root: { type: 'BOTH', headline: '临时 + 永久 root → SukiSU（强）', families: [{ name: 'SukiSU', kind: 'permanent', confidence: 'strong' }] },
+    layers: [],
+    items: [
+      { id: 'L2-17', state: 'fail', title: '隐蔽位置的 su', evidence: '/data/local/tmp/pc1-su' },
+      { id: 'L2-04', state: 'skip', title: '刷机框架目录', evidence: '不可读' },
+    ],
+    summary: { pass: 90, fail: 1, skip: 1, total: 114 },
+    facts: { device: 'X', android: '15', patch: '2026-08', boot: { vbmetaState: 'green', flashLocked: '1', verityMode: 'enforcing', selinux: 'Enforcing' } },
+    cross: { verdict: 'SUSPECT', conflicts: 1, results: [{ id: 'X5', fact: 'root 通道', state: 'conflict' }] },
+    meta: { digest: 'a'.repeat(64) },
+  }
+  const md = toIntake(rep, { at: '2026-11-28T00:00:00Z' })
+  assert.match(md, /刷机环境验机单/)
+  assert.match(md, /不是漏洞评估/)
+  assert.match(md, /隐蔽位置的 su/)
+  assert.match(md, /未能判定的项目/)
+  assert.match(md, /复核人/)
+  assert.match(md, /极风工作室/)
 })

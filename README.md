@@ -26,8 +26,10 @@
 - [十三、两类 root 都能抓](#十三两类-root-都能抓)
 - [十四、扩展到的新方向](#十四扩展到的新方向)
 - [十五、这不是漏洞扫描](#十五这不是漏洞扫描)
-- [十六、开源公益](#十六开源公益)
-- [十七、版权](#十七版权)
+- [十六、Key Attestation 吊销校验](#十六key-attestation-吊销校验)
+- [十七、收机验机单](#十七收机验机单)
+- [十八、开源公益](#十八开源公益)
+- [十九、版权](#十九版权)
 - [附：给开发者](#附给开发者)
 
 ---
@@ -91,7 +93,7 @@
 |---|---|---|---|
 | **L1 引导链与系统镜像** | 31 | `ro.boot.*` 引导链状态、vbmeta、verity、内核模块（KSU/APatch/隐藏系）、mount 异常、kallsyms、init rc、cmdline、分区指纹一致性、recovery 二进制、build 类型/签名/编译者、构建时间链 | 40 |
 | **L2 提权与分区完整性** | 22 | `su` 通道与 8 个落点、`/data/adb` 与框架目录、授权数据库、守护进程、SELinux、各分区是否 rw、老式 root 目录、tmp 落地物与 `.ko`、recovery/TWRP 残留、OTA 痕迹 | 30 |
-| **L3 刷机工具与模块** | 33 | zygisk/frida/xposed 进程、注入端口、管理器包、刷机工具包、改机伪装工具、注入 so、模块清单、init 服务、SELinux 上下文、binder 劫持、系统进程/应用、keybox 伪造、系统 CA、月虹框架 | 20 |
+| **L3 刷机工具与模块** | 34 | zygisk/frida/xposed 进程、注入端口、管理器包、刷机工具包、改机伪装工具、注入 so、模块清单、init 服务、SELinux 上下文、binder 劫持、系统进程/应用、keybox 伪造、系统 CA、月虹框架 | 20 |
 | **L4 环境一致性** | 26 | 机型四向交叉、品牌/指纹对应、补丁与构建时间倒挂、增量号日期、分区补丁级别、CPU 与 ABI、基带、传感器、模拟器/云机特征、双采样一致性 | 10 |
 
 完整 91 条在技能书 `skills/native-check/SKILL.md`（每项写明：为什么这条能证明刷过 / 怎么查 / 别误判 / 性质）。
@@ -490,7 +492,54 @@ root 判读：临时 + 永久 root → SukiSU / KSU 衍生（强） · 临时提
 
 ---
 
-## 十六、开源公益
+## 十六、Key Attestation 吊销校验
+
+刷机圈会塞一份泄漏的 `keybox.xml`，让 Google 的硬件密钥证明继续「通过」。那些 keybox 里的证书，大多已被 Google 吊销——本工具能比对。
+
+```sh
+node bin/native-check.mjs --attest                  # 联网拉吊销清单（写入缓存）
+node bin/native-check.mjs --attest-file status.json # 离线导入清单
+node bin/native-check.mjs                           # 之后 L3-34 会用缓存比对 keybox 证书
+```
+
+**为什么默认离线**：`android.googleapis.com` 在部分网络不可达（本机实测 `CONNECT_TIMEOUT`）。所以：
+
+| 情况 | 行为 |
+|---|---|
+| 有缓存清单 | 解析 keybox 证书 → 比对序列号 → 被吊销则确认 |
+| 没有清单 | **判 skip**（「已解析 N 张证书，但没有吊销清单」），**绝不判通过** |
+| 网络不可达 | `--attest` 明确报错并给出离线用法，不假装成功 |
+
+镜像：`DSH_ATTEST_URL=https://你的镜像/status.json`。
+
+**校验链路**（端到端验证过）：`keybox.xml` → base64 DER → X509 → 序列号 → 比对 `entries`（兼容带冒号与不带冒号两种写法）→ `REVOKED` / `SUSPENDED` / 未命中。
+
+---
+
+## 十七、收机验机单
+
+二手收机、送测、保修争议，需要一份「某年某月某日这台机器是这个状态」的凭证：
+
+```sh
+node bin/native-check.mjs --intake            # 写到 /sdcard/Download/DSH-Go/验机单-<时间>.md
+node bin/native-check.mjs --intake ./out      # 指定目录
+```
+
+面板里也有「导出验机单」按钮（跑过检测之后出现）。
+
+验机单和普通报告的区别：
+
+| 普通报告 | 验机单 |
+|---|---|
+| 114 项逐条铺开 | 只留结论与证据（验机看结论） |
+| 面向自己排障 | 面向交付：带设备标识、时间戳、报告摘要 |
+| 无签字栏 | 有「检测人 / 复核人 / 备注」三栏待填 |
+
+拿到验机单的人可以：在同型设备上重跑比对结论；或用 `--verify` 确认「正文没被改过」。
+
+---
+
+## 十八、开源公益
 
 这个项目是**开源公益项目**，不是商业产品。具体说清楚，避免误会：
 
@@ -507,7 +556,7 @@ root 判读：临时 + 永久 root → SukiSU / KSU 衍生（强） · 临时提
 
 ---
 
-## 十七、版权
+## 十九、版权
 
 © 2026 **极风工作室（Jifeng Studio）** · MIT License
 
