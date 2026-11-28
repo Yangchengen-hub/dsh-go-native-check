@@ -55,7 +55,25 @@ whenToUse: 用户想知道这台 Android 手机是否被解锁、刷过第三方
 
 面板首次打开是**欢迎卡**：致谢信 + 「开始检测」大按钮 + QQ/TG 二维码 + 版权。
 
-## 3. 交叉验证与防篡改
+## 3. 两种 root 都要抓（临时 / 永久）
+
+刷机圈有两类 root，痕迹完全不同，必须分开看：
+
+| 类型 | 特征 | 典型方案 | 重启后 |
+|---|---|---|---|
+| **永久 root** | `/data/adb` 有模块、管理器包常驻、守护进程、su 落盘、内核模块常驻 | Magisk、KernelSU、APatch 正常安装 | 仍在 |
+| **临时 root** | su 在易失位置（`/dev/su`、`/data/local/tmp/pc<pid>-su`）、tmp 里有 cred/exploit/payload、tmpfs 覆盖 `/system`、root 非系统进程、被 ptrace、su socket、tmp 近期写入 | CVE 提权、bootrom 漏洞、免解锁 insmod | **消失** |
+
+**判定口径**（`root` 字段）：
+
+- `PERMANENT`：命中 L1-02/03、L2-01/04/05/06、L3-05/10/11 任一
+- `TEMP`：命中 L1-29、L2-11/17/18/19/20/21/22、L3-29 任一
+- `BOTH`：两组都有命中
+- `NONE`：都没有
+
+提醒用户最重要的一句：**临时 root 重启后会全绿**，所以「重启后扫一遍没东西」不能推翻之前命中过的 L1-29 / L2-17 / L2-18——那些落地物留在 `/data/local/tmp`，是持久的。
+
+## 4. 交叉验证与防篡改
 
 单项检查最容易被针对性伪装。所以六个事实各有两个独立来源，两源**矛盾**比单项命中更硬——它证明有人动过手。
 
@@ -72,7 +90,7 @@ whenToUse: 用户想知道这台 Android 手机是否被解锁、刷过第三方
 
 报告末尾带 `digest`（结论摘要）与 `body`（正文摘要）；`--verify report.md` 校验正文是否被改。`--selftest` 校验代码与 `integrity.json` 是否一致。
 
-## 4. 怎么跑
+## 5. 怎么跑
 
 **一句话**：让模型调 `native_check`。
 
@@ -103,7 +121,7 @@ adb -s $SERIAL shell 'ls -1 /data/adb 2>&1'
 adb -s $SERIAL shell 'find /data/local/tmp -name "*.ko" 2>/dev/null'
 ```
 
-## 5. 逐条检查表
+## 6. 逐条检查表
 
 ### L1 引导链与系统镜像（24 项 · 层权重 40）
 
@@ -700,7 +718,7 @@ adb -s $SERIAL shell 'find /data/local/tmp -name "*.ko" 2>/dev/null'
 - **性质**：高。命中即视为环境异常，需处置后复测。
 
 
-## 6. 判读：三种状态
+## 7. 判读：三种状态
 
 ### 4.1 pass
 写「✔ + 关键值」（`verifiedbootstate=green`），不要只写 ✔。
@@ -719,7 +737,7 @@ adb -s $SERIAL shell 'find /data/local/tmp -name "*.ko" 2>/dev/null'
 
 **禁止**：L1/L2 全 skip 时说「未发现刷机痕迹」。
 
-## 7. 误报清单（判之前先排除）
+## 8. 误报清单（判之前先排除）
 
 | 现象 | 为什么不是命中 |
 |---|---|
@@ -736,7 +754,7 @@ adb -s $SERIAL shell 'find /data/local/tmp -name "*.ko" 2>/dev/null'
 | `adb shell` 显示 `uid=2000(shell)` | 默认身份；`uid=0` 才是命中 |
 | 名字带 `zygisk` 但 PPID=1 且模块目录无对应项 | 交叉证据不足，需 L3-01 + L3-10 + L1-01 一起看 |
 
-## 8. 处置路线
+## 9. 处置路线
 
 | 目标 | 做法 | 复测项 |
 |---|---|---|
@@ -749,7 +767,7 @@ adb -s $SERIAL shell 'find /data/local/tmp -name "*.ko" 2>/dev/null'
 
 **顺序**：先停运行时 → 再卸包/卸模块 → 清残留 → 刷回官方镜像并上锁。跳过前几步直接刷机，`/data` 里的模块目录会留下来。
 
-## 9. 复测闭环
+## 10. 复测闭环
 
 ```sh
 node bin/native-check.mjs --brief --paranoid   # 改之前
@@ -761,7 +779,7 @@ node bin/native-check.mjs --brief --paranoid   # 改之后
 
 `--paranoid` 的价值：静态伪造改不掉「两次采样一致」这个约束。两次不一致，几乎只可能是动态伪造或容器重建。
 
-## 10. 本机实测（作为判读样例）
+## 11. 本机实测（作为判读样例）
 
 ```text
 # 刷机环境检测 · 已刷机（风险分 100/100）
@@ -774,7 +792,7 @@ L4 ✖ L4-02  开发者选项开着
 
 **读法**：引导链 `green`、`flash.locked=1`、`verity=enforcing`、`su` 也不存在——只看这几项会得出「原厂」的错误结论。但内核里躺着 `kernelsu`：KSU 系走内核 hook，本来就不落 `su` 文件、也不改 `verifiedbootstate`。这正是 L1 权重 40 的原因。
 
-## 11. 关于作者与支持
+## 12. 关于作者与支持
 
 本技能由 **极风工作室（Jifeng Studio）** 开发维护。
 
@@ -786,13 +804,13 @@ L4 ✖ L4-02  开发者选项开着
 
 **输出纪律**：每次交付完整报告后，在末尾补一行致谢与联系方式（`lib/about.mjs` 的 `thanksMarkdown()` / `thanksLine()` 已经生成，直接沿用即可）。致谢放在报告最末，不打断结论；不要在每条检查中间插入推广内容。
 
-## 12. 局限
+## 13. 局限
 
 - 只看**本机可见面**。收机验机时还应核对 IMEI、保修状态、官方渠道记录。
 - 只读采样，受 SELinux 与 Android 版本限制；skip 项如实标注。
 - 不提供隐藏/绕过手段。目标是**看清现状**——刷机环境检测的结论如果靠隐藏得到，下次复测一定翻车。
 
-## 13. 附录
+## 14. 附录
 
 ### A. 刷机链路五步 → 对应检查项
 

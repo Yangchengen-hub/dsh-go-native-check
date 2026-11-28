@@ -46,7 +46,7 @@
             },
             {
               "type": "text",
-              "text": "示例设备 A1B-200",
+              "text": "HONOR NLA-AL00",
               "style": {
                 "size": "caption",
                 "color": "gray",
@@ -64,6 +64,15 @@
           "caption": "风险分 100/100"
         }
       ]
+    },
+    {
+      "type": "text",
+      "text": "root 形态: 临时 + 永久（临时证据 + 永久证据都有）",
+      "style": {
+        "size": "caption",
+        "weight": "semibold",
+        "color": "red"
+      }
     },
     {
       "type": "keyValue",
@@ -98,7 +107,7 @@
       "items": [
         {
           "title": "L1 引导链",
-          "badge": "1/24",
+          "badge": "1/29",
           "rows": [
             [
               "命中",
@@ -116,11 +125,11 @@
         },
         {
           "title": "L2 提权分区",
-          "badge": "1/16",
+          "badge": "3/22",
           "rows": [
             [
               "命中",
-              "1"
+              "3"
             ],
             [
               "未判定",
@@ -134,15 +143,15 @@
         },
         {
           "title": "L3 刷机工具",
-          "badge": "1/20",
+          "badge": "2/29",
           "rows": [
             [
               "命中",
-              "1"
+              "2"
             ],
             [
               "未判定",
-              "2"
+              "3"
             ],
             [
               "权重",
@@ -152,15 +161,15 @@
         },
         {
           "title": "L4 环境一致",
-          "badge": "1/20",
+          "badge": "3/25",
           "rows": [
             [
               "命中",
-              "1"
+              "3"
             ],
             [
               "未判定",
-              "1"
+              "2"
             ],
             [
               "权重",
@@ -175,7 +184,7 @@
     },
     {
       "type": "text",
-      "text": "命中 4 项",
+      "text": "命中 9 项",
       "style": {
         "size": "subtitle",
         "weight": "semibold"
@@ -186,7 +195,7 @@
       "text": "",
       "spans": [
         {
-          "text": "致命 3",
+          "text": "致命 7",
           "color": "red",
           "weight": "semibold"
         },
@@ -201,7 +210,7 @@
           "weight": "medium"
         },
         {
-          "text": " · 低 1",
+          "text": " · 低 2",
           "color": "gray",
           "weight": "regular"
         }
@@ -214,29 +223,64 @@
       "type": "list",
       "items": [
         {
-          "title": "L1-02 KernelSU 内核模块",
-          "subtitle": "/proc/modules 含 kernelsu",
+          "title": "L1-29 内核模块模板文件",
+          "subtitle": "9 个：ksm-g2e1f-base.ko, ksm-gce849-base.ko, ksm-g5859-base.ko, ksm-g3306-base.ko…",
           "trailing": "L1",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L2-11 /data/local/tmp 的内核模块",
-          "subtitle": "/data/local/tmp/loader/mod-XXXX.ko 等 10 个",
+          "subtitle": "10 个：/data/local/tmp/magic/ksu6157/kernelsu-honor.ko, /data/local/tmp/magic/g26…",
+          "trailing": "L2",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L2-17 隐蔽位置的 su",
+          "subtitle": "/data/local/tmp/magic/pc98260-su",
+          "trailing": "L2",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L2-18 tmp 下的提权工具",
+          "subtitle": "14 个：/data/local/tmp/magic/ksud_kernelsu.manager, /data/local/tmp/magic/ksu-tem…",
           "trailing": "L2",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L3-05 root 管理器已安装",
-          "subtitle": "com.example.rootmgr",
+          "subtitle": "com.sukisu.nova",
           "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L3-21 月虹 / zn- 系隐藏框架",
+          "subtitle": "进程：stellar_server, stellar_daemon · 包：roro.stellar.manager, roro.stellar.yuehong",
+          "trailing": "L3",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L4-01 USB 调试开关",
+          "subtitle": "adb_enabled=1",
+          "trailing": "L4",
           "tone": "bad",
           "icon": "warning"
         },
         {
           "title": "L4-02 开发者选项",
           "subtitle": "development_settings_enabled=1",
+          "trailing": "L4",
+          "tone": "bad",
+          "icon": "warning"
+        },
+        {
+          "title": "L4-25 交叉验证：root 通道可用性",
+          "subtitle": "su 不可用，但管理器已安装——root 通道存在但当前被隐藏或未授权",
           "trailing": "L4",
           "tone": "bad",
           "icon": "warning"
@@ -248,7 +292,92 @@
     },
     {
       "type": "text",
-      "text": "刚刚 · 80 项 · 6288ms · 双采样一致",
+      "text": "未判定 13 项（读不到，不计分）",
+      "style": {
+        "size": "subtitle",
+        "weight": "semibold",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "title": "L1-16 内核符号表可见性",
+          "subtitle": "kallsyms 读不到（kptr_restrict 生效，属正常加固）",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-19 kernel cmdline 注入参数",
+          "subtitle": "/proc/cmdline 不可读（高版本默认限制）",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-22 system-as-root / system_other",
+          "subtitle": "属性缺失",
+          "tone": "muted"
+        },
+        {
+          "title": "L1-23 recovery 二进制与服务",
+          "subtitle": "recovery 路径不可读（3 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-04 刷机框架目录",
+          "subtitle": "/data/adb 不可读，无法枚举",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-05 root 授权数据库",
+          "subtitle": "不存在或不可读",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-15 刷机残留（recovery / TWRP）",
+          "subtitle": "刷机目录不可读（3 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L2-16 OTA / 更新引擎痕迹",
+          "subtitle": "OTA 目录不可读（5 处 Permission denied），无法判定",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-10 Zygisk / Riru 模块目录",
+          "subtitle": "/data/adb 不可读，无法枚举",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-11 Magisk / KSU 模块清单",
+          "subtitle": "/data/adb 不可读",
+          "tone": "muted"
+        },
+        {
+          "title": "L3-23 系统进程可执行文件异常",
+          "subtitle": "系统进程 exe 读不到（shell 权限限制）",
+          "tone": "muted"
+        },
+        {
+          "title": "L4-20 双采样一致性",
+          "subtitle": "未开启双采样（加 --paranoid 再跑一次可判定）",
+          "tone": "muted"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "另有 1 项",
+      "style": {
+        "size": "caption",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "刚刚 · 105 项 · 14312ms",
       "style": {
         "size": "caption",
         "color": "gray"

@@ -89,8 +89,8 @@ test('splitBlocks 不被内容里的 % 打乱', () => {
   assert.equal(b.get('SETTINGS').split('---').length, 4)
 })
 
-test('检查表完整性：97 项、id 唯一、每项有 why/how/severity', () => {
-  assert.equal(CHECKS.length, 97)
+test('检查表完整性：105 项、id 唯一、每项有 why/how/severity', () => {
+  assert.equal(CHECKS.length, 105)
   const ids = new Set()
   for (const c of CHECKS) {
     assert.ok(!ids.has(c.id), `重复 id ${c.id}`)
@@ -101,9 +101,9 @@ test('检查表完整性：97 项、id 唯一、每项有 why/how/severity', () 
     assert.ok(LAYERS[c.layer], `${c.id} layer 非法`)
   }
   // 分层数量
-  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 28)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 16)
-  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 28)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L1').length, 29)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L2').length, 22)
+  assert.equal(CHECKS.filter((c) => c.layer === 'L3').length, 29)
   assert.equal(CHECKS.filter((c) => c.layer === 'L4').length, 25)
 })
 
@@ -173,10 +173,10 @@ test('读不到记 skip，不当成干净', () => {
 })
 
 test('selectChecks 支持层、通配与逗号', () => {
-  assert.equal(selectChecks('L1').length, 28)
-  assert.equal(selectChecks('L1-*').length, 28)
+  assert.equal(selectChecks('L1').length, 29)
+  assert.equal(selectChecks('L1-*').length, 29)
   assert.equal(selectChecks('L1-02,L3-03').length, 2)
-  assert.equal(selectChecks('').length, 97)
+  assert.equal(selectChecks('').length, 105)
 })
 
 test('刷机环境：分区指纹按构建组比对，OEM 独立版本号不误报', () => {
@@ -299,4 +299,42 @@ test('防篡改：报告摘要能识别正文改动', async () => {
   assert.equal(v.tampered, true)
   // 同一报告对象两次算出的 digest 必须相同（与时间戳无关）
   assert.equal(digestOf(rep), digestOf({ ...rep, meta: { at: 'other' } }))
+})
+
+test('root 形态：临时 / 永久 / 两者 / 无', () => {
+  const mk = (extra) => blocksOf({ ID: 'uid=2000(shell)', ...extra })
+  // 永久：管理器包
+  const perm = evaluate(captureFacts(splitBlocks(mk({ PKGS: 'package:com.example.kernelsu', PROPS: '[ro.boot.verifiedbootstate]: [green]' }))))
+  assert.equal(perm.root.type, 'PERMANENT')
+  // 临时：tmp 里的 su + 提权工具
+  const temp = evaluate(captureFacts(splitBlocks(mk({
+    TMPJUNK: 'pc98260-su\nt64560_cred\nko_patch',
+    TMPEXEC: '/data/local/tmp/pc98260-su',
+    TMPELF: '/data/local/tmp/pc98260-su',
+    SUHIDE: '/data/local/tmp/magic/pc98260-su\n---\n/data/local/tmp/magic/pc98260-su',
+  }))))
+  assert.equal(temp.root.type, 'TEMP')
+  assert.ok(temp.root.temporary.includes('L2-17'))
+  // 两者
+  const both = evaluate(captureFacts(splitBlocks(mk({
+    PKGS: 'package:com.example.kernelsu',
+    TMPJUNK: 'pc98260-su',
+    SUHIDE: '/dev/su\n---\n',
+  }))))
+  assert.equal(both.root.type, 'BOTH')
+  // 无
+  const none = evaluate(captureFacts(splitBlocks(mk({ PKGS: 'package:com.tencent.mm', PROPS: '[ro.boot.flash.locked]: [1]' }))))
+  assert.equal(none.root.type, 'NONE')
+})
+
+test('临时 root：tmpfs 覆盖系统与 ptrace 都要抓', () => {
+  const r = evaluate(captureFacts(splitBlocks(blocksOf({
+    TMPFSYS: 'tmpfs on /system type tmpfs (rw,seclabel)',
+    PTRACE: 'pid 1234 <- 999',
+    SOCKSU: 'srw-rw-rw- 1 root root 0 /dev/socket/su',
+  }))))
+  const st = (id) => r.items.find((i) => i.id === id).state
+  assert.equal(st('L2-20'), 'fail')
+  assert.equal(st('L2-22'), 'fail')
+  assert.equal(st('L3-29'), 'fail')
 })
