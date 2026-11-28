@@ -82,6 +82,29 @@
             "session.tab",
             "features"
           ]
+        },
+        {
+          "id": "about",
+          "title": {
+            "zh": "关于极风",
+            "en": "About"
+          },
+          "icon": "heart",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "about-entry",
+          "label": {
+            "zh": "关于极风",
+            "en": "About"
+          },
+          "icon": "heart",
+          "panel": "about"
         }
       ]
     }

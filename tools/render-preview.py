@@ -151,6 +151,8 @@ class Renderer:
             return self.callout(n, x, y, w)
         if t == "actions":
             return self.actions(n, x, y, w)
+        if t == "image":
+            return self.image(n, x, y, w)
         if t == "emptyState":
             y = self.text(x, y, self.clip(n.get("title", ""), SIZE["subtitle"], w), SIZE["subtitle"], TEXT, "semibold")
             y += 6
@@ -298,6 +300,25 @@ class Renderer:
                 ty += self.th(SIZE["body"] - 4)
         return y + h
 
+    def image(self, n, x, y, w):
+        src = n.get('src', '')
+        if not isinstance(src, str) or not src.startswith('data:image'):
+            return y
+        try:
+            import base64, io
+            raw = base64.b64decode(src.split(',', 1)[1])
+            im = Image.open(io.BytesIO(raw)).convert('RGB')
+        except Exception:
+            return y
+        iw = int(w * (0.62 if w > 500 else 1.0))
+        ih = int(im.size[1] * iw / im.size[0])
+        if not self.dry:
+            im2 = im.resize((iw, ih), Image.LANCZOS)
+            self.img.paste(im2, (x + (w - iw) // 2, y))
+            self.d.rounded_rectangle([x + (w - iw) // 2, y, x + (w - iw) // 2 + iw, y + ih],
+                                     radius=12, outline=BORDER, width=2)
+        return y + ih + 8
+
     def actions(self, n, x, y, w):
         accent_color = self.accent
         items = n.get("items") or []
@@ -352,5 +373,7 @@ if __name__ == "__main__":
     render(os.path.join(PREVIEW, "tool-card.json"), os.path.join(PREVIEW, "tool-card.png"), scale=scale)
     if os.path.exists(os.path.join(PREVIEW, "panel-pass.json")):
         render(os.path.join(PREVIEW, "panel-pass.json"), os.path.join(PREVIEW, "panel-pass.png"), scale=scale)
+    if os.path.exists(os.path.join(PREVIEW, "about.json")):
+        render(os.path.join(PREVIEW, "about.json"), os.path.join(PREVIEW, "about.png"), scale=scale)
     if os.path.exists(os.path.join(PREVIEW, "tool-card-pass.json")):
         render(os.path.join(PREVIEW, "tool-card-pass.json"), os.path.join(PREVIEW, "tool-card-pass.png"), scale=scale)

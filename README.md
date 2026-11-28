@@ -189,6 +189,26 @@ install.sh                     一键安装
 3. `npm test`、`node tools/gen-skill.mjs`、`node tools/gen-skill.mjs --check`。
 
 
+
+## 装上就能看到的「关于」卡
+
+不需要先跑检测——装好后在 **全部功能 → 关于极风**（或输入框加号面板里的「关于极风」）点开，就是一张完整的卡片：
+
+![关于卡](docs/preview/about.png)
+
+三张二维码都在卡片里，且每张都能点：
+
+| 位置 | 点击行为 |
+|---|---|
+| 「复制群号」按钮 | 复制 `1083612300`，toast 提示「群号已复制」 |
+| 「打开 Telegram」按钮 | `https://t.me/TELGRAMES`，App 确认后跳浏览器 |
+| 「复制赞赏说明」按钮 | 复制赞赏码说明文字 |
+| QQ / Telegram 二维码 | 直接扫，或点上面的按钮 |
+
+检测报告末尾的致谢信同样可点：Markdown 里 Telegram 是 `[点我跳转 @TELGRAMES](https://t.me/TELGRAMES)`，QQ 群号给的是加粗数字 + 提示「在 App 里点『关于极风』可一键复制」。
+
+**为什么二维码用缩略图**：视图面板总预算 32 KiB，三张 600px 原图 base64 合计 78 KiB，会被 App 截断。`docs/contact/thumbs/*.jpg` 是 200px/q42 的版本，base64 合计 22.7 KiB，手机上扫得动（对应物理约 400×600）。
+
 ## 联系与支持
 
 **极风工作室（Jifeng Studio）**

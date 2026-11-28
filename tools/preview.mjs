@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toPanelView, toToolCard } from '../lib/view.js'
+import { aboutView, contactThumbs } from '../lib/about.mjs'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const OUT = path.join(ROOT, 'docs', 'preview')
@@ -86,6 +87,9 @@ const cleanCache = { at: Date.now(), report: SAMPLE_CLEAN, error: '', ago: '刚�
 const panelPass = toPanelView(cleanCache, { locale: 'zh' })
 const cardPass = toToolCard(SAMPLE_CLEAN)
 
+const about = aboutView('zh', contactThumbs())
+const aboutEn = aboutView('en', contactThumbs())
+
 const payload = { meta: { ms, paranoid: Boolean(report.meta?.paranoid), at: new Date().toISOString() }, panel, panelEn, toolCard: card, panelPass, toolCardPass: cardPass }
 
 if (toStdout) {
@@ -96,6 +100,7 @@ if (toStdout) {
   fs.writeFileSync(path.join(OUT, 'panel.en.json'), `${JSON.stringify(panelEn, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'tool-card.json'), `${JSON.stringify(card, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'panel-pass.json'), `${JSON.stringify(panelPass, null, 2)}\n`)
+  fs.writeFileSync(path.join(OUT, 'about.json'), `${JSON.stringify(about, null, 2)}\n`)
   fs.writeFileSync(path.join(OUT, 'tool-card-pass.json'), `${JSON.stringify(cardPass, null, 2)}\n`)
   const bytes = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8')
   process.stdout.write(
@@ -105,6 +110,7 @@ if (toStdout) {
       `  panel.en.json   ${bytes(panelEn)} 字节`,
       `  tool-card.json  ${bytes(card)} 字节 / 8 KiB 预算`,
       `  panel-pass.json ${bytes(panelPass)} 字节（原厂态）`,
+      `  about.json      ${bytes(about)} 字节 / 32 KiB（关于卡）`,
       `  面板组件数 ${JSON.stringify(panel).split('"type"').length - 1} · 工具卡 ${JSON.stringify(card).split('"type"').length - 1}`,
     ].join('\n') + '\n',
   )
