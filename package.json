@@ -2,7 +2,7 @@
   "name": "dsh-go-native-check",
   "version": "0.2.0",
   "private": false,
-  "description": "[WIP] 开源公益 · 刷机环境检测（91 项）：判断 Android 设备是否已解锁/已刷机/已改机。极风工作室出品，永久免费、不收集数据。dsh-go 原生胶囊与面板卡 + flash_check 工具 + 技能书。只读采集。",
+  "description": "开源公益 · 刷机环境检测（114 项）：判断 Android 设备是否已解锁/已刷机/已改机，区分临时与永久 root，给出方案与置信度。极风工作室出品，永久免费、不收集数据。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
