@@ -1,22 +1,22 @@
 {
   "tool": "dsh-go-native-check",
   "schema": 1,
-  "generatedAt": "2026-11-28T07:14:49.726Z",
+  "generatedAt": "2026-11-28T07:20:08.890Z",
   "files": {
     "lib/about.mjs": "e420b15ee41b961a74321c3dfd5449aca77313864ef0ceb5ca4fa5ca0e976393",
     "lib/capture.mjs": "0a79d8f74e74a290e53fae6897150ffce7366285e9266efe274619d86b900e8d",
     "lib/card.js": "b6ccd9df6fb9bbd4b5ca54c01c967d5bbb1dc3c7c60f572a8259afbcd93f2eb4",
-    "lib/checks.mjs": "c57d94cc7bbb41dae7cd78d66a056cb17136a016cf914cfc8e894a32dbc9848d",
+    "lib/checks.mjs": "313bde7542d1849c3c4ddc8aa9cb00729ddcffff9ff13a8c57e2dc06394d3835",
     "lib/crosscheck.mjs": "d1ad20f2c18a9d484f5c8c1b0060b3f87fc73286ab4a72a89ff896d26fb8b523",
     "lib/family.mjs": "a16ab56ab61d632e1a32b41273ecf32b1f45beeb417e0ea6c933661a22bf9f5b",
     "lib/index.js": "c4a5b0b3063eae933137932bd84909c497c75496fa682d101b407a6285c85ae7",
     "lib/integrity.mjs": "c582f9c2d964bb144402f058e1d0b5f78176e254d30eec7088e78c7e25ca0548",
-    "lib/judge.mjs": "f28a40f33836b265e9435ce9e69da5a44649ceb96e59b191fbf7793284243ce7",
+    "lib/judge.mjs": "4e868217cfd410af443bd46af4a590f420f98b3cc4e585c1d4cdf277a771a6f3",
     "lib/parse.mjs": "3e8a49a61afea33a4838169cf5e8c67242cf72df4a05ab8708a28544c8e04a2c",
     "lib/scan.js": "08e119782ce5a53483e1fe059bb8b67744ed6542b2ea35f63a141e6b2abee497",
     "lib/tool.js": "80243fb9d8a92d223847540f3a75d39c2982d15f440e78c4b6a023240e27463a",
-    "lib/view.js": "e0f3e2085c054ac6e53f0a101eedbbcab5154c75fbc54ac6b83531d52371fcda",
-    "skills/native-check/SKILL.md": "61cc477db0592a5b9eb2136b196a45814a7abe05754ba7b068c1667c75959307"
+    "lib/view.js": "59010fd1d5b0ae1bc2261a64979e599fbccff0b8173f49acabf977a704a356d1",
+    "skills/native-check/SKILL.md": "4f5539dacdf756e2eb1bd7efcebe0cdf4efdbd6248702239cdb80136234dafbc"
   },
-  "aggregate": "ffd71abd6995d752e75e3572d133513760044dac4e195164fb0a588700ba93dc"
+  "aggregate": "436a116a73285450bda08a26d390526a54ba591793ed2515cfee489632909400"
 }
