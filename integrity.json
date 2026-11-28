@@ -1,7 +1,7 @@
 {
   "tool": "dsh-go-native-check",
   "schema": 1,
-  "generatedAt": "2026-11-28T08:24:53.147Z",
+  "generatedAt": "2026-11-28T08:50:13.438Z",
   "files": {
     "lib/about.mjs": "e420b15ee41b961a74321c3dfd5449aca77313864ef0ceb5ca4fa5ca0e976393",
     "lib/attest.mjs": "74aa87c832a853ca2e04df22e3965fd89e5978f7e031d6148f9d5e5ca7c23ff6",
@@ -10,15 +10,16 @@
     "lib/checks.mjs": "6a4aaa90af69ee9fb8f87d7f35613b69908213ec563660c515ddb8788d13595d",
     "lib/crosscheck.mjs": "d1ad20f2c18a9d484f5c8c1b0060b3f87fc73286ab4a72a89ff896d26fb8b523",
     "lib/family.mjs": "a16ab56ab61d632e1a32b41273ecf32b1f45beeb417e0ea6c933661a22bf9f5b",
-    "lib/index.js": "e0a76bbd4c2a84e17dd95a3a611b4f564ebaae250a25b1ed1371acd8428151c9",
+    "lib/index.js": "7f1e7b23da1f3d2f285dab03d943463bad9e577ef6c9c10526f3d5ad127382ff",
     "lib/intake.mjs": "d8bbbcf93191f52f24cc3659f49b7681b80c34172d606e37a24f3179f4f3beb6",
     "lib/integrity.mjs": "c582f9c2d964bb144402f058e1d0b5f78176e254d30eec7088e78c7e25ca0548",
     "lib/judge.mjs": "4e868217cfd410af443bd46af4a590f420f98b3cc4e585c1d4cdf277a771a6f3",
     "lib/parse.mjs": "d29768c1e3a501d51686127d3ed9a1f5ced2a8abc44d06b4bd97e8372c844197",
     "lib/scan.js": "08e119782ce5a53483e1fe059bb8b67744ed6542b2ea35f63a141e6b2abee497",
     "lib/tool.js": "80243fb9d8a92d223847540f3a75d39c2982d15f440e78c4b6a023240e27463a",
-    "lib/view.js": "7f6ed0a37fff5b6cb129b46f75bf2c98498c221ae8b636386618803dc850fd6f",
-    "skills/native-check/SKILL.md": "8d77b0c4fa781464440f8ddb2b74276184348338cee0aa36d66f5340eb1abc68"
+    "lib/update.mjs": "0811c8a04b93bb511ce9de95c5a039ef424d85f24b78315aad9cb8427958a56b",
+    "lib/view.js": "b944b67d8df2568c7baaafb2a19a8a1791625611d4d36b4c7705696efd557f4c",
+    "skills/native-check/SKILL.md": "8a47b4402a8d5ba36f5d00024a72d696fe99c4bc7acdc70951782850ad99b7b0"
   },
-  "aggregate": "0028e9d28d1d8bc1d11b9122aacc4b250069df71c6a711a1151b47bc2bf2638a"
+  "aggregate": "f825aa5b42c3c18b0d16cfe42d3701bbea0cb14941d5cecc38451145292a89c9"
 }
